@@ -33,6 +33,12 @@ Dedicated Core Engineering Practices:
 - Digital Marketing & SEO (https://xenotrix.in/services/digital-marketing-seo): Technical SEO, Schema graphs, local SEO, conversion optimization.
 - Cloud & Deployment (https://xenotrix.in/services/cloud-deployment): Docker containerization, CI/CD pipelines, Cloudflare WAF, 99.98% runtime SLA.
 
+Portfolios & Directories:
+- Client Portfolio (https://xenotrix.in/portfolio): Verified client deployments, deliverables, and engineering case summaries.
+- Solutions Directory (https://xenotrix.in/solutions): Targeted software and automation frameworks mapped to business operational bottlenecks.
+- Industries Directory (https://xenotrix.in/industries): Specialized vertical solutions for retail, education, healthcare, finance, startups, and enterprise.
+- Case Studies (https://xenotrix.in/case-studies): In-depth architectural breakdowns of systems engineered and deployed by Xenotrix.
+
 Local & Global Business Profile:
 - Address: Thiruvilwamala, Thrissur, Kerala, India - 680594
 - Geo Coordinates: 10.5276° N, 76.2144° E

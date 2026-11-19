@@ -31,6 +31,13 @@ Headquartered in Thiruvilwamala, Thrissur, Kerala, India (co-founded in 2025 by 
 - [Digital Marketing & SEO](https://xenotrix.in/services/digital-marketing-seo): Technical SEO, Schema.org engineering, local pack SEO (Kerala, Thrissur, Kochi), and conversion optimization.
 - [Cloud & Deployment](https://xenotrix.in/services/cloud-deployment): Docker containerization, CI/CD pipelines, Cloudflare edge security, and 99.98% runtime SLA.
 
+## Key Destinations & Showcases
+
+- [Client Portfolio](https://xenotrix.in/portfolio): Production showcases, client architectures, and commercial deliverables across sectors.
+- [Solutions Directory](https://xenotrix.in/solutions): Targeted software and automation frameworks addressing core operational bottlenecks.
+- [Industries Directory](https://xenotrix.in/industries): Specialized domain solutions across retail, eCommerce, education, healthcare, finance, manufacturing, startups, and enterprise.
+- [Case Studies](https://xenotrix.in/case-studies): In-depth architectural case studies of systems built and deployed by Xenotrix.
+
 ## Local & Global Contact Information
 
 - Official Website: https://xenotrix.in
