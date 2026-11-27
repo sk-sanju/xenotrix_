@@ -3,8 +3,8 @@
 Company: Xenotrix Technologies
 Tagline: Building Products, Platforms & Digital Solutions for Modern Businesses
 Established: 2025
-Headquarters: Thiruvilwamala, Thrissur, Kerala, India - 680594
-Operating Mode: Thiruvilwamala HQ + Global Remote Engineering
+Headquarters: Mankara, Palakkad, Kerala, India - 678613
+Operating Mode: Mankara HQ + Global Remote Engineering
 
 Co-Founders & Technical Leadership:
 1. Sanjay S — Co-Founder & Principal Full-Stack & Cloud Architect
@@ -40,8 +40,8 @@ Portfolios & Directories:
 - Case Studies (https://xenotrix.in/case-studies): In-depth architectural breakdowns of systems engineered and deployed by Xenotrix.
 
 Local & Global Business Profile:
-- Address: Thiruvilwamala, Thrissur, Kerala, India - 680594
-- Geo Coordinates: 10.5276° N, 76.2144° E
+- Address: Mankara, Palakkad, Kerala, India - 678613
+- Geo Coordinates: 10.7967° N, 76.5057° E
 - Telephone: +91 9995544316
 - Email: info@xenotrix.in / xenotrixtech@gmail.com
-- Region Served: Thrissur, Palakkad, Ottapalam, Kochi, Kerala, Chennai, Bangalore, India, UAE, Worldwide.
+- Region Served: Mankara, Palakkad, Thrissur, Ottapalam, Kochi, Kerala, Chennai, Bangalore, India, UAE, Worldwide.

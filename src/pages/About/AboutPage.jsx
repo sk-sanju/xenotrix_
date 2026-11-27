@@ -9,7 +9,7 @@ export const AboutPage = () => {
     <>
       <SEO
         title="About Xenotrix Technologies — Company Profile, Leadership & Engineering Culture"
-        description="Learn about Xenotrix Technologies, a technology company founded in 2025 by Sanjay S, Abi C R, and Hari Govind in Thrissur, Kerala. Building proprietary SaaS products, AI automation, and enterprise software."
+        description="Learn about Xenotrix Technologies, a technology company founded in 2025 by Sanjay S, Abi C R, and Hari Govind in Mankara, Palakkad, Kerala. Building proprietary SaaS products, AI automation, and enterprise software."
         canonical="https://xenotrix.in/about"
         breadcrumbs={[
           { name: 'Home', item: '/' },
@@ -33,8 +33,8 @@ export const AboutPage = () => {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="p-6 rounded-xl bg-[#ecf0f2] space-y-2">
               <div className="text-xs text-[#5d6b72] font-medium">Headquarters</div>
-              <div className="text-lg font-semibold text-[#1f3038]">Thrissur, Kerala</div>
-              <div className="text-xs text-[#0d7480]">Thiruvilwamala (680594)</div>
+              <div className="text-lg font-semibold text-[#1f3038]">Palakkad, Kerala</div>
+              <div className="text-xs text-[#0d7480]">Mankara (678613)</div>
             </div>
             <div className="p-6 rounded-xl bg-[#ecf0f2] space-y-2">
               <div className="text-xs text-[#5d6b72] font-medium">Operating Model</div>

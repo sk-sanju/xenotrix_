@@ -81,16 +81,16 @@ export const SEO = ({
       "priceRange": "$$$",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Thiruvilwamala",
-        "addressLocality": "Thrissur",
+        "streetAddress": "Mankara",
+        "addressLocality": "Palakkad",
         "addressRegion": "Kerala",
-        "postalCode": "680594",
+        "postalCode": "678613",
         "addressCountry": "IN"
       },
       "geo": {
         "@type": "GeoCoordinates",
-        "latitude": 10.5276,
-        "longitude": 76.2144
+        "latitude": 10.7967,
+        "longitude": 76.5057
       },
       "openingHoursSpecification": [
         {

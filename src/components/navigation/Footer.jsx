@@ -38,14 +38,14 @@ export const Footer = () => {
 
             <div className="space-y-2.5 text-sm text-[#1f3038]">
               <a
-                href="https://maps.google.com/?q=Thiruvilwamala,+Thrissur,+Kerala,+India+680594"
+                href="https://maps.google.com/?q=Mankara,+Palakkad,+Kerala,+India+678613"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 hover:text-[#0d7480] transition-colors"
                 title="View location on Google Maps"
               >
                 <MapPin className="w-3.5 h-3.5 text-[#0d7480] shrink-0" />
-                <span>Thiruvilwamala, Thrissur, Kerala, India (680594)</span>
+                <span>Mankara, Palakkad, Kerala, India (678613)</span>
               </a>
 
               <a
@@ -214,7 +214,7 @@ export const Footer = () => {
         {/* Bottom Bar */}
         <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-[#1f3038]">
           <div>
-            © {currentYear} Xenotrix Technologies. Founded in Thrissur, Kerala. All rights reserved.
+            © {currentYear} Xenotrix Technologies. Founded in Mankara, Palakkad, Kerala. All rights reserved.
           </div>
           <div className="flex items-center gap-6 text-xs text-[#5d6b72]">
             <Link

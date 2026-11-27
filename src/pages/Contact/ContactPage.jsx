@@ -124,10 +124,10 @@ export const ContactPage = () => {
       "email": COMPANY_INFO.email,
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Thiruvilwamala",
-        "addressLocality": "Thrissur",
+        "streetAddress": "Mankara",
+        "addressLocality": "Palakkad",
         "addressRegion": "Kerala",
-        "postalCode": "680594",
+        "postalCode": "678613",
         "addressCountry": "IN"
       }
     }
@@ -137,7 +137,7 @@ export const ContactPage = () => {
     <>
       <SEO
         title="Contact Xenotrix Technologies — Request a Quote & Project Scoping | Kerala & Global"
-        description="Contact Xenotrix Technologies in Thrissur, Kerala for website development, custom software, Flutter mobile apps, and AI automation. Fast technical response within 24 hours."
+        description="Contact Xenotrix Technologies in Mankara, Palakkad, Kerala for website development, custom software, Flutter mobile apps, and AI automation. Fast technical response within 24 hours."
         canonical={canonicalUrl}
         breadcrumbs={breadcrumbs}
         schema={contactSchema}
@@ -203,7 +203,7 @@ export const ContactPage = () => {
                     </div>
                     <div>
                       <div className="text-xs text-[#5d6b72]">Headquarters</div>
-                      <div className="text-sm font-semibold text-[#1f3038]">Thrissur, Kerala (680594)</div>
+                      <div className="text-sm font-semibold text-[#1f3038]">Mankara, Palakkad, Kerala (678613)</div>
                     </div>
                   </div>
                 </div>

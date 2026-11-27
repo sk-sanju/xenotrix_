@@ -64,7 +64,7 @@ export const PrivacyPage = () => {
               </p>
               <div className="p-4 rounded-lg bg-[#f7f9fa] text-xs font-medium text-[#1f3038] space-y-1">
                 <div>Xenotrix Technologies</div>
-                <div>Thiruvilwamala, Thrissur, Kerala, India — 680594</div>
+                <div>Mankara, Palakkad, Kerala, India — 678613</div>
                 <div>Email: {COMPANY_INFO.email} | Phone: {COMPANY_INFO.phone}</div>
               </div>
             </div>
@@ -141,7 +141,7 @@ export const TermsPage = () => {
             <div className="space-y-3">
               <h2 className="font-semibold text-xl text-[#1f3038]">5. Jurisdiction & Governance</h2>
               <p className="text-[#5d6b72]">
-                These terms are governed in accordance with the laws of India, under the jurisdiction of the courts of Thrissur, Kerala.
+                These terms are governed in accordance with the laws of India, under the jurisdiction of the courts of Palakkad, Kerala.
               </p>
             </div>
           </div>

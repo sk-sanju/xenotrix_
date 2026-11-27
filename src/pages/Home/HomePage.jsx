@@ -20,7 +20,7 @@ export const HomePage = () => {
     <>
       <SEO
         title="Xenotrix Technologies — Building Products, Platforms & Digital Solutions | Kerala & Global"
-        description="Xenotrix Technologies builds proprietary software products (XenoCRM, XenoFin, XenoBiz, XenoClass, XenoHR, Xenotune) and custom AI, automation, and enterprise engineering solutions. Co-founded in Thrissur, Kerala by Sanjay S, Abi C R, and Hari Govind."
+        description="Xenotrix Technologies builds proprietary software products (XenoCRM, XenoFin, XenoBiz, XenoClass, XenoHR, Xenotune) and custom AI, automation, and enterprise engineering solutions. Co-founded in Mankara, Palakkad, Kerala by Sanjay S, Abi C R, and Hari Govind."
       />
       <main className="overflow-x-hidden">
         {/* 1. Hero Section */}

@@ -22,7 +22,7 @@ export const CorporateAboutSection = () => {
             </p>
 
             <p className="text-base text-[#1f3038] leading-relaxed">
-              Founded by engineers and product builders in Thiruvilwamala, Thrissur, Kerala with distributed global remote operations, our team merges full-stack microservices, autonomous AI models, mobile engineering, and commercial product operations to solve real business bottlenecks at scale.
+              Founded by engineers and product builders in Mankara, Palakkad, Kerala with distributed global remote operations, our team merges full-stack microservices, autonomous AI models, mobile engineering, and commercial product operations to solve real business bottlenecks at scale.
             </p>
 
 
@@ -30,8 +30,8 @@ export const CorporateAboutSection = () => {
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4">
               <div className="p-4 rounded-lg bg-[#ecf0f2] space-y-1">
                 <div className="text-sm font-semibold text-[#1f3038]">Headquarters</div>
-                <div className="text-sm font-semibold text-[#1f3038]">Thrissur, Kerala</div>
-                <div className="text-sm text-[#5d6b72]">India (680594)</div>
+                <div className="text-sm font-semibold text-[#1f3038]">Mankara, Palakkad</div>
+                <div className="text-sm text-[#5d6b72]">Kerala, India (678613)</div>
               </div>
 
               <div className="p-4 rounded-lg bg-[#ecf0f2] space-y-1">
