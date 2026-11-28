@@ -68,6 +68,26 @@
       "logo": "/client_logos/sivaram_tex.png",
       "website": "https://www.instagram.com/sivaramtex_kuthampully/",
       "phones": ["+91 8848661406", "+91 7012593630", "+91 6238379635"]
+    },
+    {
+      "id": "the-vines",
+      "name": "The VINES",
+      "category": "Commercial Partner",
+      "location": "Kerala",
+      "initials": "TV",
+      "color": "from-emerald-600 to-teal-700",
+      "logo": "/client_logos/the_vines.png",
+      "website": "https://thevines.vercel.app/"
+    },
+    {
+      "id": "sannidhanam-traders",
+      "name": "Sannidhanam Traders",
+      "category": "Trading & Commercial Supply",
+      "location": "Kerala",
+      "initials": "ST",
+      "color": "from-amber-600 to-orange-700",
+      "logo": "/client_logos/sannidhanam.png",
+      "website": "https://www.sannidhanamtraders.in/"
     }
   ],
   "projects": [

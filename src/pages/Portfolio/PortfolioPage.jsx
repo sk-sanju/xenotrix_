@@ -149,35 +149,44 @@ export const PortfolioPage = () => {
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
-                {CLIENT_LOGOS.map((client) => (
-                  <div
-                    key={client.id}
-                    className="p-4 rounded-xl bg-[#ecf0f2] flex flex-col items-center justify-center text-center space-y-3 transition-transform hover:-translate-y-0.5 duration-200"
-                  >
-                    <div className="w-16 h-16 rounded-xl bg-white flex items-center justify-center p-2.5 shadow-xs border border-[#1f3038]/5 overflow-hidden shrink-0">
-                      {client.logo ? (
-                        <img
-                          src={client.logo}
-                          alt={client.name}
-                          className="max-h-full max-w-full object-contain"
-                          loading="lazy"
-                        />
-                      ) : (
-                        <div className="w-full h-full rounded-lg bg-[#1f3038] text-white flex items-center justify-center font-bold text-xs">
-                          {client.initials}
+                {CLIENT_LOGOS.map((client) => {
+                  const CardTag = client.website ? 'a' : 'div';
+                  const linkProps = client.website
+                    ? { href: client.website, target: '_blank', rel: 'noopener noreferrer' }
+                    : {};
+                  return (
+                    <CardTag
+                      key={client.id}
+                      {...linkProps}
+                      className={`p-4 rounded-xl bg-[#ecf0f2] flex flex-col items-center justify-center text-center space-y-3 transition-all duration-200 ${
+                        client.website ? 'hover:-translate-y-0.5 hover:bg-[#e2e8eb] cursor-pointer' : ''
+                      }`}
+                    >
+                      <div className="w-16 h-16 rounded-xl bg-white flex items-center justify-center p-2.5 shadow-xs border border-[#1f3038]/5 overflow-hidden shrink-0">
+                        {client.logo ? (
+                          <img
+                            src={client.logo}
+                            alt={client.name}
+                            className="max-h-full max-w-full object-contain"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div className="w-full h-full rounded-lg bg-[#1f3038] text-white flex items-center justify-center font-bold text-xs">
+                            {client.initials}
+                          </div>
+                        )}
+                      </div>
+                      <div className="w-full space-y-0.5">
+                        <div className="text-xs font-semibold text-[#1f3038] truncate">
+                          {client.name}
                         </div>
-                      )}
-                    </div>
-                    <div className="w-full space-y-0.5">
-                      <div className="text-xs font-semibold text-[#1f3038] truncate">
-                        {client.name}
+                        <div className="text-[11px] text-[#5d6b72] truncate">
+                          {client.category}
+                        </div>
                       </div>
-                      <div className="text-[11px] text-[#5d6b72] truncate">
-                        {client.category}
-                      </div>
-                    </div>
-                  </div>
-                ))}
+                    </CardTag>
+                  );
+                })}
               </div>
             </div>
           )}
