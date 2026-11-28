@@ -1,5 +1,6 @@
 import React from 'react';
 import { Layers, ShieldCheck, Sparkles, Code2, Workflow, TrendingUp } from 'lucide-react';
+import { ScrollReveal } from '../common/ScrollAnimations';
 
 export const TrustStrip = () => {
   const values = [
@@ -14,24 +15,26 @@ export const TrustStrip = () => {
   return (
     <section className="py-6 bg-[#ecf0f2] relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-6">
-          
-          <div className="text-sm font-semibold text-[#1f3038] shrink-0">
-            Core capabilities
-          </div>
+        <ScrollReveal variant="fade" duration={0.6}>
+          <div className="flex flex-wrap items-center justify-between gap-6">
+            
+            <div className="text-sm font-semibold text-[#1f3038] shrink-0">
+              Core capabilities
+            </div>
 
-          <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-sm text-[#1f3038] font-medium">
-            {values.map((v, idx) => (
-              <div key={idx} className="flex items-center gap-4 sm:gap-6">
-                <span>{v.title}</span>
-                {idx < values.length - 1 && (
-                  <span className="text-[#aab8bf]">•</span>
-                )}
-              </div>
-            ))}
-          </div>
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-sm text-[#1f3038] font-medium">
+              {values.map((v, idx) => (
+                <div key={idx} className="flex items-center gap-4 sm:gap-6">
+                  <span>{v.title}</span>
+                  {idx < values.length - 1 && (
+                    <span className="text-[#aab8bf]">•</span>
+                  )}
+                </div>
+              ))}
+            </div>
 
-        </div>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

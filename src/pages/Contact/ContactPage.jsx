@@ -15,6 +15,7 @@ import confetti from 'canvas-confetti';
 import { SEO } from '../../components/common/SEO';
 import { COMPANY_INFO } from '../../data/companyData';
 import { trackFormSubmission, trackWhatsAppClick, trackContactClick } from '../../utils/analytics';
+import { ScrollReveal } from '../../components/common/ScrollAnimations';
 
 export const ContactPage = () => {
   const [formData, setFormData] = useState({

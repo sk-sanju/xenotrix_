@@ -4,6 +4,7 @@ import { ArrowRight, Check } from 'lucide-react';
 import { SEO } from '../../components/common/SEO';
 import { CASE_STUDIES } from '../../data/companyData';
 import { NotFoundPage } from '../NotFoundPage';
+import { ScrollReveal, ScrollStagger, ScrollStaggerItem, LazyImage } from '../../components/common/ScrollAnimations';
 
 export const CaseStudyDetailPage = () => {
   const { slug } = useParams();
@@ -59,115 +60,139 @@ export const CaseStudyDetailPage = () => {
           </nav>
 
           {/* Header */}
-          <div className="space-y-6 max-w-3xl">
-            <div className="text-xs font-semibold text-[#0d7480]">
-              Technical Blueprint // {caseStudy.category}
+          <ScrollReveal variant="up">
+            <div className="space-y-6 max-w-3xl">
+              <div className="text-xs font-semibold text-[#0d7480]">
+                Technical Blueprint // {caseStudy.category}
+              </div>
+
+              <h1 className="font-normal text-4xl sm:text-5xl lg:text-6xl text-[#1f3038] tracking-tight leading-[1.06]">
+                {caseStudy.title}
+              </h1>
+
+              <p className="text-lg sm:text-xl text-[#5d6b72] leading-relaxed">
+                {caseStudy.summary}
+              </p>
             </div>
-
-            <h1 className="font-normal text-4xl sm:text-5xl lg:text-6xl text-[#1f3038] tracking-tight leading-[1.06]">
-              {caseStudy.title}
-            </h1>
-
-            <p className="text-lg sm:text-xl text-[#5d6b72] leading-relaxed">
-              {caseStudy.summary}
-            </p>
-          </div>
+          </ScrollReveal>
 
           {/* Meta Info Bar */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="p-6 rounded-xl bg-[#ecf0f2] space-y-1">
-              <span className="text-xs text-[#5d6b72] block">Client Initiative</span>
-              <span className="text-base font-semibold text-[#1f3038]">{caseStudy.client}</span>
-            </div>
-            <div className="p-6 rounded-xl bg-[#ecf0f2] space-y-1">
-              <span className="text-xs text-[#5d6b72] block">Industry Domain</span>
-              <span className="text-base font-semibold text-[#1f3038]">{caseStudy.industry}</span>
-            </div>
-            <div className="p-6 rounded-xl bg-[#ecf0f2] space-y-1">
-              <span className="text-xs text-[#5d6b72] block">Engineering Focus</span>
-              <span className="text-base font-semibold text-[#0d7480]">{caseStudy.category}</span>
-            </div>
-            <div className="p-6 rounded-xl bg-[#ecf0f2] space-y-1">
-              <span className="text-xs text-[#5d6b72] block">Core Deliverable</span>
-              <span className="text-base font-semibold text-[#1f3038]">Production System</span>
-            </div>
-          </div>
+          <ScrollStagger staggerDelay={0.06} className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <ScrollStaggerItem>
+              <div className="p-6 rounded-xl bg-[#ecf0f2] space-y-1 h-full">
+                <span className="text-xs text-[#5d6b72] block">Client Initiative</span>
+                <span className="text-base font-semibold text-[#1f3038]">{caseStudy.client}</span>
+              </div>
+            </ScrollStaggerItem>
+            <ScrollStaggerItem>
+              <div className="p-6 rounded-xl bg-[#ecf0f2] space-y-1 h-full">
+                <span className="text-xs text-[#5d6b72] block">Industry Domain</span>
+                <span className="text-base font-semibold text-[#1f3038]">{caseStudy.industry}</span>
+              </div>
+            </ScrollStaggerItem>
+            <ScrollStaggerItem>
+              <div className="p-6 rounded-xl bg-[#ecf0f2] space-y-1 h-full">
+                <span className="text-xs text-[#5d6b72] block">Engineering Focus</span>
+                <span className="text-base font-semibold text-[#0d7480]">{caseStudy.category}</span>
+              </div>
+            </ScrollStaggerItem>
+            <ScrollStaggerItem>
+              <div className="p-6 rounded-xl bg-[#ecf0f2] space-y-1 h-full">
+                <span className="text-xs text-[#5d6b72] block">Core Deliverable</span>
+                <span className="text-base font-semibold text-[#1f3038]">Production System</span>
+              </div>
+            </ScrollStaggerItem>
+          </ScrollStagger>
 
           {/* Featured Visual Architecture / Blueprint Banner */}
           {caseStudy.image && (
-            <div className="rounded-xl overflow-hidden">
-              <img
-                src={caseStudy.image}
-                alt={`${caseStudy.title} system architecture overview`}
-                className="w-full h-64 sm:h-80 md:h-[440px] object-cover object-center"
-              />
-            </div>
+            <ScrollReveal variant="up">
+              <div className="rounded-xl overflow-hidden shadow-sm">
+                <LazyImage
+                  src={caseStudy.image}
+                  alt={`${caseStudy.title} system architecture overview`}
+                  aspectRatio="16/9"
+                  zoomOnHover={true}
+                  className="w-full h-64 sm:h-80 md:h-[440px]"
+                />
+              </div>
+            </ScrollReveal>
           )}
 
           {/* Breakdown Sequence */}
           <div className="space-y-8">
             
             {/* 1. Challenge */}
-            <div className="p-8 sm:p-10 rounded-xl bg-[#ecf0f2] space-y-3">
-              <div className="text-xs font-semibold text-[#5d6b72]">
-                01 The Business Challenge
+            <ScrollReveal variant="up">
+              <div className="p-8 sm:p-10 rounded-xl bg-[#ecf0f2] space-y-3 shadow-sm">
+                <div className="text-xs font-semibold text-[#5d6b72]">
+                  01 The Business Challenge
+                </div>
+                <h2 className="font-semibold text-2xl text-[#1f3038]">Operational Bottleneck</h2>
+                <p className="text-sm sm:text-base text-[#5d6b72] leading-relaxed">{caseStudy.challenge}</p>
               </div>
-              <h2 className="font-semibold text-2xl text-[#1f3038]">Operational Bottleneck</h2>
-              <p className="text-sm sm:text-base text-[#5d6b72] leading-relaxed">{caseStudy.challenge}</p>
-            </div>
+            </ScrollReveal>
 
             {/* 2. Architecture & Solution */}
-            <div className="p-8 sm:p-10 rounded-xl bg-[#ecf0f2] space-y-3">
-              <div className="text-xs font-semibold text-[#0d7480]">
-                02 Architectural Solution
+            <ScrollReveal variant="up">
+              <div className="p-8 sm:p-10 rounded-xl bg-[#ecf0f2] space-y-3 shadow-sm">
+                <div className="text-xs font-semibold text-[#0d7480]">
+                  02 Architectural Solution
+                </div>
+                <h2 className="font-semibold text-2xl text-[#1f3038]">System Design & Engineering</h2>
+                <p className="text-sm sm:text-base text-[#5d6b72] leading-relaxed">{caseStudy.solution}</p>
               </div>
-              <h2 className="font-semibold text-2xl text-[#1f3038]">System Design & Engineering</h2>
-              <p className="text-sm sm:text-base text-[#5d6b72] leading-relaxed">{caseStudy.solution}</p>
-            </div>
+            </ScrollReveal>
 
             {/* 3. Technology */}
-            <div className="p-8 sm:p-10 rounded-xl bg-[#ecf0f2] space-y-4">
-              <div className="text-xs font-semibold text-[#1f3038]">
-                03 Technology Stack
+            <ScrollReveal variant="up">
+              <div className="p-8 sm:p-10 rounded-xl bg-[#ecf0f2] space-y-4 shadow-sm">
+                <div className="text-xs font-semibold text-[#1f3038]">
+                  03 Technology Stack
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {caseStudy.technology.map((t, idx) => (
+                    <span key={idx} className="px-4 py-2 rounded-lg bg-[#f7f9fa] text-xs font-medium text-[#1f3038]">
+                      {t}
+                    </span>
+                  ))}
+                </div>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {caseStudy.technology.map((t, idx) => (
-                  <span key={idx} className="px-4 py-2 rounded-lg bg-[#f7f9fa] text-xs font-medium text-[#1f3038]">
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </div>
+            </ScrollReveal>
 
             {/* 4. Outcome */}
-            <div className="p-8 sm:p-10 rounded-xl bg-[#ecf0f2] space-y-3">
-              <div className="text-xs font-semibold text-[#0d7480]">
-                04 Outcome & Impact
+            <ScrollReveal variant="up">
+              <div className="p-8 sm:p-10 rounded-xl bg-[#ecf0f2] space-y-3 shadow-sm">
+                <div className="text-xs font-semibold text-[#0d7480]">
+                  04 Outcome & Impact
+                </div>
+                <h2 className="font-semibold text-2xl text-[#1f3038]">Verified Result</h2>
+                <p className="text-sm sm:text-base text-[#1f3038] font-medium leading-relaxed">{caseStudy.result}</p>
               </div>
-              <h2 className="font-semibold text-2xl text-[#1f3038]">Verified Result</h2>
-              <p className="text-sm sm:text-base text-[#1f3038] font-medium leading-relaxed">{caseStudy.result}</p>
-            </div>
+            </ScrollReveal>
 
           </div>
 
           {/* Bottom CTA Box */}
-          <div className="p-8 sm:p-12 rounded-xl bg-[#ecf0f2] flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="space-y-2 max-w-xl">
-              <h3 className="font-normal text-2xl sm:text-3xl text-[#1f3038]">
-                Have a similar engineering challenge?
-              </h3>
-              <p className="text-sm sm:text-base text-[#5d6b72]">
-                Let's evaluate your existing architecture and design a custom software roadmap for your organization.
-              </p>
+          <ScrollReveal variant="scale">
+            <div className="p-8 sm:p-12 rounded-xl bg-[#ecf0f2] flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
+              <div className="space-y-2 max-w-xl">
+                <h3 className="font-normal text-2xl sm:text-3xl text-[#1f3038]">
+                  Have a similar engineering challenge?
+                </h3>
+                <p className="text-sm sm:text-base text-[#5d6b72]">
+                  Let's evaluate your existing architecture and design a custom software roadmap for your organization.
+                </p>
+              </div>
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded bg-[#1f3038] hover:bg-[#0d7480] text-white font-medium text-sm transition-colors shrink-0"
+              >
+                <span>Schedule Scoping Assessment</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded bg-[#1f3038] hover:bg-[#0d7480] text-white font-medium text-sm transition-colors shrink-0"
-            >
-              <span>Schedule Scoping Assessment</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
+          </ScrollReveal>
 
         </div>
       </div>
