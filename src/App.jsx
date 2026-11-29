@@ -1,5 +1,6 @@
 import React from 'react';
 import { BrowserRouter } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import { Navbar } from './components/navigation/Navbar';
 import { Footer } from './components/navigation/Footer';
 import { AppRoutes } from './routes/AppRoutes';
@@ -11,6 +12,7 @@ export function App() {
         <Navbar />
         <AppRoutes />
         <Footer />
+        <Analytics />
       </div>
     </BrowserRouter>
   );
