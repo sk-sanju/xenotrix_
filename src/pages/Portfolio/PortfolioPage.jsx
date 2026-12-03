@@ -28,7 +28,7 @@ import {
   ENGAGEMENT_WORKFLOW 
 } from '../../data/portfolioData';
 import { COMPANY_INFO } from '../../data/companyData';
-import { GlassButton, OverstoryPageHero } from '../../components/common/GlassUI';
+import { GlassButton, GlassCard, OverstoryPageHero } from '../../components/common/GlassUI';
 
 export const PortfolioPage = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -111,8 +111,9 @@ export const PortfolioPage = () => {
             <ScrollStagger className="grid grid-cols-2 lg:grid-cols-4 gap-4" staggerDelay={0.08}>
               {CLIENT_STATS.map((stat, idx) => (
                 <ScrollStaggerItem key={idx} variant="up">
-                  <div 
-                    className="h-full p-6 rounded-[24px] glass-card hover:border-[#00BAFF]/40 transition-all duration-200 hover:-translate-y-0.5 space-y-1"
+                  <GlassCard
+                    interactive
+                    className="h-full p-6 rounded-[24px] space-y-1"
                   >
                     <div className="text-2xl sm:text-3xl font-semibold text-[#10150d]">
                       {stat.value}
@@ -123,7 +124,7 @@ export const PortfolioPage = () => {
                     <div className="text-xs text-[#4b5546]">
                       {stat.sub}
                     </div>
-                  </div>
+                  </GlassCard>
                 </ScrollStaggerItem>
               ))}
             </ScrollStagger>
@@ -207,9 +208,10 @@ export const PortfolioPage = () => {
 
               <div className="space-y-8">
                 {featuredProjects.map((proj) => (
-                  <div
+                  <GlassCard
+                    interactive
                     key={proj.id}
-                    className="p-8 sm:p-10 rounded-xl glass-card space-y-8"
+                    className="p-8 sm:p-10 rounded-xl space-y-8"
                   >
                     {/* Header Row */}
                     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-[#10150d]/12 pb-6">
@@ -345,7 +347,7 @@ export const PortfolioPage = () => {
                         </Link>
                       </div>
                     </div>
-                  </div>
+                  </GlassCard>
                 ))}
               </div>
             </div>
@@ -435,8 +437,9 @@ export const PortfolioPage = () => {
               <ScrollStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" staggerDelay={0.06}>
                 {filteredProjects.map((project) => (
                   <ScrollStaggerItem key={project.id} variant="up">
-                    <div
-                      className="h-full p-8 rounded-xl glass-card hover:border-[#00BAFF]/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-sm flex flex-col justify-between space-y-6 group"
+                    <GlassCard
+                      interactive
+                      className="h-full p-8 rounded-xl flex flex-col justify-between space-y-6 group"
                     >
                       <div className="space-y-4">
                         {/* Top Card Bar */}
@@ -520,7 +523,7 @@ export const PortfolioPage = () => {
                           <ArrowRight className="w-4 h-4" />
                         </Link>
                       </div>
-                    </div>
+                    </GlassCard>
                   </ScrollStaggerItem>
                 ))}
               </ScrollStagger>
@@ -548,9 +551,10 @@ export const PortfolioPage = () => {
                       c.name.toLowerCase().includes(t.company.toLowerCase().replace(' store', ''))
                   );
                   return (
-                    <div
+                    <GlassCard
+                      interactive
                       key={idx}
-                      className="p-8 rounded-[24px] glass-card flex flex-col justify-between space-y-6"
+                      className="p-8 rounded-[24px] flex flex-col justify-between space-y-6"
                     >
                       <div className="space-y-4">
                         <div className="text-xs font-semibold text-[#00BAFF] bg-white/75 border border-[#10150d]/10 px-3 py-1 rounded-full inline-block">
@@ -589,7 +593,7 @@ export const PortfolioPage = () => {
                           </div>
                         </div>
                       </div>
-                    </div>
+                    </GlassCard>
                   );
                 })}
               </div>
@@ -610,9 +614,10 @@ export const PortfolioPage = () => {
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 {ENGAGEMENT_WORKFLOW.map((wf, idx) => (
-                  <div
+                  <GlassCard
+                    interactive
                     key={idx}
-                    className="p-8 rounded-xl glass-card space-y-4 flex flex-col justify-between"
+                    className="p-8 rounded-xl space-y-4 flex flex-col justify-between"
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
@@ -642,7 +647,7 @@ export const PortfolioPage = () => {
                         </div>
                       ))}
                     </div>
-                  </div>
+                  </GlassCard>
                 ))}
               </div>
             </div>

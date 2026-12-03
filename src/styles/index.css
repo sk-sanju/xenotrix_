@@ -77,8 +77,21 @@
 
 .glass-card-interactive:hover {
   transform: translateY(-4px);
-  border-color: rgba(0, 186, 255, 0.4);
-  box-shadow: 0 20px 44px -18px rgba(0, 186, 255, 0.16);
+  border-color: rgba(0, 186, 255, 0.45);
+  box-shadow: 0 24px 50px -16px rgba(0, 186, 255, 0.22);
+}
+
+.glass-card-spotlight {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), rgba(0, 186, 255, 0.11), transparent 65%);
+}
+
+.glass-card-interactive:hover .glass-card-spotlight {
+  opacity: 1;
 }
 
 .glass-pill {

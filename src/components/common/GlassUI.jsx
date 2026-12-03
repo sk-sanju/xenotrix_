@@ -10,15 +10,55 @@ export const GlassCard = ({
   className = '',
   interactive = false,
   highlight = false,
+  onMouseMove,
+  onMouseLeave,
+  style,
   ...props
 }) => {
+  const handlePointerMove = (e) => {
+    if (interactive) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const rx = (((y / rect.height) - 0.5) * -14).toFixed(2);
+      const ry = (((x / rect.width) - 0.5) * 14).toFixed(2);
+      e.currentTarget.style.setProperty('--mx', `${x}px`);
+      e.currentTarget.style.setProperty('--my', `${y}px`);
+      e.currentTarget.style.setProperty('--rx', `${rx}deg`);
+      e.currentTarget.style.setProperty('--ry', `${ry}deg`);
+      e.currentTarget.style.setProperty('--ty', '-6px');
+    }
+    onMouseMove?.(e);
+  };
+
+  const handlePointerLeave = (e) => {
+    if (interactive) {
+      e.currentTarget.style.setProperty('--rx', '0deg');
+      e.currentTarget.style.setProperty('--ry', '0deg');
+      e.currentTarget.style.setProperty('--ty', '0px');
+    }
+    onMouseLeave?.(e);
+  };
+
+  const interactiveStyle = interactive
+    ? {
+        transform: 'perspective(800px) translateY(var(--ty, 0px)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))',
+        willChange: 'transform',
+        ...style
+      }
+    : style;
+
   return (
     <div
+      onMouseMove={interactive ? handlePointerMove : onMouseMove}
+      onMouseLeave={interactive ? handlePointerLeave : onMouseLeave}
+      style={interactiveStyle}
       className={`rounded-[28px] relative overflow-hidden ${
         interactive ? 'glass-card-interactive' : 'glass-card'
       } ${highlight ? 'border-[#00BAFF]/40 bg-[#f2fbff]' : ''} ${className}`}
       {...props}
     >
+      {interactive && <div aria-hidden="true" className="glass-card-spotlight" />}
       {children}
     </div>
   );
