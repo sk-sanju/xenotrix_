@@ -1,103 +1,74 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, MapPin } from 'lucide-react';
 import { COMPANY_INFO } from '../../data/companyData';
-import { ScrollReveal, ScrollStagger, ScrollStaggerItem } from '../common/ScrollAnimations';
+import { ScrollReveal } from '../common/ScrollAnimations';
+import { GlassCard, GlassButton, SectionHeading } from '../common/GlassUI';
 
 export const CorporateAboutSection = () => {
   return (
-    <section className="py-24 bg-[#f7f9fa] relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          
-          {/* Left Column: Corporate Narrative with Scroll Reveal */}
-          <ScrollReveal variant="left" className="lg:col-span-7 space-y-6">
-            <h2 className="font-normal text-3xl sm:text-5xl text-[#1f3038] tracking-tight">
-              Engineering for modern enterprises.
-            </h2>
-
-            {/* Corporate Narrative */}
-            <p className="text-base sm:text-lg text-[#1f3038] leading-relaxed">
-              {COMPANY_INFO.description}
-            </p>
-
-            <p className="text-base text-[#1f3038] leading-relaxed">
-              Founded by engineers and product builders in Mankara, Palakkad, Kerala with distributed global remote operations, our team merges full-stack microservices, autonomous AI models, mobile engineering, and commercial product operations to solve real business bottlenecks at scale.
-            </p>
-
-            {/* Verification Items with Stagger */}
-            <ScrollStagger className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4" staggerDelay={0.08}>
-              <ScrollStaggerItem variant="up">
-                <div className="h-full p-4 rounded-lg bg-[#ecf0f2] hover:bg-[#e6ebed] transition-colors space-y-1">
-                  <div className="text-xs text-[#5d6b72] font-medium">Headquarters</div>
-                  <div className="text-sm font-semibold text-[#1f3038]">Mankara, Palakkad</div>
-                  <div className="text-xs text-[#5d6b72]">Kerala, India (678613)</div>
-                </div>
-              </ScrollStaggerItem>
-
-              <ScrollStaggerItem variant="up">
-                <div className="h-full p-4 rounded-lg bg-[#ecf0f2] hover:bg-[#e6ebed] transition-colors space-y-1">
-                  <div className="text-xs text-[#5d6b72] font-medium">Operations</div>
-                  <div className="text-sm font-semibold text-[#1f3038]">Global Remote</div>
-                  <div className="text-xs text-[#5d6b72]">Distributed Team</div>
-                </div>
-              </ScrollStaggerItem>
-
-              <ScrollStaggerItem variant="up">
-                <div className="h-full p-4 rounded-lg bg-[#ecf0f2] hover:bg-[#e6ebed] transition-colors space-y-1">
-                  <div className="text-xs text-[#5d6b72] font-medium">Core Focus</div>
-                  <div className="text-sm font-semibold text-[#1f3038]">Products & AI</div>
-                  <div className="text-xs text-[#5d6b72]">Enterprise Systems</div>
-                </div>
-              </ScrollStaggerItem>
-            </ScrollStagger>
-
-            <div className="pt-2">
-              <Link
-                to="/about"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded bg-[#1f3038] hover:bg-[#0d7480] text-white text-sm font-medium transition-colors"
-              >
-                <span>Read Full Company Profile</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
+    <section className="py-24 sm:py-28 bg-[#F4F8FC] relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14 relative z-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <ScrollReveal variant="up">
+            <SectionHeading
+              eyebrow="Leadership"
+              title="Co-founded by systems, AI & product engineers."
+              description="Based in Mankara, Palakkad, Kerala with global remote delivery, our leadership stays hands-on across every architecture and product release."
+            />
           </ScrollReveal>
 
-          {/* Right Column: Leadership / Founders with Staggered Scroll */}
-          <ScrollReveal variant="right" className="lg:col-span-5 space-y-4">
-            <div className="text-sm font-medium text-[#1f3038] mb-3">
-              Founding leadership
-            </div>
-
-            <ScrollStagger className="space-y-4" staggerDelay={0.1}>
-              {COMPANY_INFO.founders.map((founder, idx) => (
-                <ScrollStaggerItem key={idx} variant="up">
-                  <div
-                    className="p-5 rounded-lg bg-[#ecf0f2] hover:bg-[#e6ebed] transition-all duration-200 hover:-translate-y-0.5 space-y-2"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="font-semibold text-base text-[#1f3038]">
-                        {founder.name}
-                      </span>
-                      <span className="text-xs bg-white text-[#0d7480] font-semibold px-2 py-0.5 rounded">
-                        Co-Founder
-                      </span>
-                    </div>
-                    <div className="text-xs font-semibold text-[#1f3038]">
-                      {founder.role}
-                    </div>
-                    <p className="text-xs text-[#5d6b72] leading-relaxed">
-                      {founder.bio}
-                    </p>
-                  </div>
-                </ScrollStaggerItem>
-              ))}
-            </ScrollStagger>
+          <ScrollReveal variant="fade">
+            <GlassButton to="/about" variant="secondary" className="shrink-0">
+              <span>About Xenotrix</span>
+              <ArrowRight className="w-4 h-4" />
+            </GlassButton>
           </ScrollReveal>
-
         </div>
 
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {COMPANY_INFO.founders.map((f, idx) => (
+            <ScrollReveal key={idx} variant="up" delay={idx * 0.08}>
+              <GlassCard interactive className="p-7 h-full flex flex-col justify-between space-y-6">
+                <div className="space-y-4">
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#00BAFF]/25 to-[#00D4FF]/20 border border-[#00BAFF]/40 text-[#050C1F] flex items-center justify-center font-display font-bold text-sm shrink-0">
+                      {f.initials}
+                    </div>
+                    <div>
+                      <h3 className="font-display text-lg font-medium text-[#050C1F]">{f.name}</h3>
+                      <div className="text-xs text-[#008C85] font-medium">{f.role}</div>
+                    </div>
+                  </div>
+                  <p className="text-sm text-[#4B5F7D] leading-relaxed">{f.bio}</p>
+                </div>
+
+                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[#050C1F]/[0.08]">
+                  {f.skills.slice(0, 3).map((skill, sIdx) => (
+                    <span
+                      key={sIdx}
+                      className="px-2.5 py-1 rounded-lg bg-[#050C1F]/[0.04] border border-[#050C1F]/[0.08] text-[11px] text-[#4B5F7D]"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </GlassCard>
+            </ScrollReveal>
+          ))}
+        </div>
+
+        <ScrollReveal variant="fade">
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-2 text-xs text-[#4B5F7D]">
+            <div className="flex items-center gap-2">
+              <MapPin className="w-4 h-4 text-[#0082B8]" />
+              <span>Headquarters: {COMPANY_INFO.address}</span>
+            </div>
+            <Link to="/contact" className="text-[#0082B8] hover:text-[#008C85] font-medium">
+              Connect with our engineering team →
+            </Link>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

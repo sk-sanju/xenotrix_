@@ -35,7 +35,7 @@ export const ScrollProgressBar = () => {
   return (
     <div
       aria-hidden="true"
-      className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#0d7480] via-[#0284c7] to-[#38bdf8] origin-left z-50 pointer-events-none transition-transform duration-75 ease-out"
+      className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#00BAFF] via-[#00D4FF] to-[#00BAFF] origin-left z-50 pointer-events-none transition-transform duration-75 ease-out"
       style={{ transform: `scaleX(${progress / 100})`, transformOrigin: '0% 50%' }}
     />
   );
@@ -65,7 +65,7 @@ export const ScrollToTopButton = () => {
     <button
       onClick={scrollToTop}
       aria-label="Scroll to top of page"
-      className={`fixed bottom-6 right-6 z-40 p-3 rounded-full bg-[#1f3038] hover:bg-[#0d7480] text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 focus:outline-none cursor-pointer flex items-center justify-center group ${
+      className={`fixed bottom-6 right-6 z-40 p-3.5 rounded-full glass-pill text-[#10150d] hover:border-[#00BAFF]/50 hover:text-[#00BAFF] shadow-[0_10px_28px_-12px_rgba(16,21,13,0.3)] transition-all duration-300 hover:-translate-y-1 active:translate-y-0 focus:outline-none cursor-pointer flex items-center justify-center group ${
         visible ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-4 pointer-events-none'
       }`}
     >
@@ -83,7 +83,7 @@ export const ScrollReveal = ({
   children,
   variant = 'up', // 'up' | 'down' | 'left' | 'right' | 'fade' | 'scale'
   delay = 0,
-  duration = 0.5,
+  duration = 0.65,
   className = '',
   style = {}
 }) => {
@@ -91,8 +91,16 @@ export const ScrollReveal = ({
   const [isInView, setIsInView] = useState(false);
 
   useEffect(() => {
-    if (!ref.current) return;
+    const el = ref.current;
+    if (!el) return;
     if (!('IntersectionObserver' in window)) {
+      setIsInView(true);
+      return;
+    }
+
+    // Immediate check if already in or above viewport on mount
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.95) {
       setIsInView(true);
       return;
     }
@@ -104,28 +112,28 @@ export const ScrollReveal = ({
           observer.disconnect();
         }
       },
-      { rootMargin: '60px 0px 0px 0px', threshold: 0.05 }
+      { rootMargin: '0px 0px -40px 0px', threshold: 0.04 }
     );
 
-    observer.observe(ref.current);
+    observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
   const getInitialTransform = () => {
     switch (variant) {
       case 'left':
-        return 'translateX(-16px)';
+        return 'translate3d(-26px, 0, 0)';
       case 'right':
-        return 'translateX(16px)';
+        return 'translate3d(26px, 0, 0)';
       case 'down':
-        return 'translateY(-14px)';
+        return 'translate3d(0, -22px, 0)';
       case 'scale':
-        return 'scale(0.98)';
+        return 'scale(0.96)';
       case 'fade':
         return 'none';
       case 'up':
       default:
-        return 'translateY(14px)';
+        return 'translate3d(0, 26px, 0)';
     }
   };
 
@@ -135,12 +143,13 @@ export const ScrollReveal = ({
       className={className}
       style={{
         ...style,
-        opacity: isInView ? 1 : 0.88,
-        transform: isInView ? 'none' : getInitialTransform(),
+        opacity: isInView ? 1 : 0,
+        transform: isInView ? 'translate3d(0, 0, 0) scale(1)' : getInitialTransform(),
         transitionProperty: 'opacity, transform',
         transitionDuration: `${duration}s`,
-        transitionTimingFunction: 'cubic-bezier(0.21, 0.47, 0.32, 0.98)',
-        transitionDelay: `${delay}s`
+        transitionTimingFunction: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        transitionDelay: `${delay}s`,
+        willChange: isInView ? 'auto' : 'opacity, transform'
       }}
     >
       {children}
@@ -189,7 +198,7 @@ export const LazyImage = ({
 }) => {
   return (
     <div
-      className={`relative overflow-hidden bg-[#e2e8eb] ${containerClassName}`}
+      className={`relative overflow-hidden bg-[#f4f6f0] ${containerClassName}`}
       style={{ width: width || 'auto', height: height || 'auto' }}
     >
       <img

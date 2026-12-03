@@ -1,9 +1,9 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { SEO } from '../../components/common/SEO';
 import { COMPANY_INFO, WHY_XENOTRIX } from '../../data/companyData';
-import { ScrollReveal, ScrollStagger, ScrollStaggerItem } from '../../components/common/ScrollAnimations';
+import { ScrollReveal } from '../../components/common/ScrollAnimations';
+import { GlassCard, GlassPanel, GlassButton, SectionHeading, OverstoryPageHero } from '../../components/common/GlassUI';
 
 export const AboutPage = () => {
   return (
@@ -17,169 +17,127 @@ export const AboutPage = () => {
           { name: 'About', item: '/about' }
         ]}
       />
-      <div className="pt-32 pb-24 bg-[#f7f9fa] text-[#1f3038]">
+      <OverstoryPageHero
+        kicker="About Xenotrix"
+        number="01"
+        title="Technology built for"
+        serifWord="business"
+        tail="scale."
+        description={COMPANY_INFO.description}
+        breadcrumbs={[
+          { name: 'Home', item: '/' },
+          { name: 'About', item: '/about' }
+        ]}
+      />
+      <div className="py-16 sm:py-20 bg-[#f4f6f0] text-[#10150d] min-h-screen">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
-          
-          {/* Header Hero */}
-          <ScrollReveal variant="up" className="space-y-6 max-w-3xl">
-            <h1 className="font-normal text-4xl sm:text-5xl lg:text-6xl text-[#1f3038] tracking-tight leading-[1.06]">
-              Technology built for <br />business scale.
-            </h1>
-            <p className="text-lg sm:text-xl text-[#5d6b72] leading-relaxed">
-              {COMPANY_INFO.description}
-            </p>
-          </ScrollReveal>
 
-          {/* Corporate Stats / Facts Strip with Stagger */}
-          <ScrollStagger className="grid grid-cols-2 lg:grid-cols-4 gap-4" staggerDelay={0.08}>
-            <ScrollStaggerItem variant="up">
-              <div className="h-full p-6 rounded-xl bg-[#ecf0f2] hover:bg-[#e6ebed] transition-all duration-300 hover:-translate-y-0.5 space-y-2">
-                <div className="text-xs text-[#5d6b72] font-medium">Headquarters</div>
-                <div className="text-lg font-semibold text-[#1f3038]">Palakkad, Kerala</div>
-                <div className="text-xs text-[#0d7480]">Mankara (678613)</div>
-              </div>
-            </ScrollStaggerItem>
+          {/* Verified Facts Strip */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              { label: 'Headquarters', val: 'Palakkad, Kerala', sub: 'Mankara (678613)' },
+              { label: 'Operating Model', val: 'Global Remote', sub: 'Distributed Teams' },
+              { label: 'Proprietary Software', val: '6 Active Suites', sub: 'Continuous Releases' },
+              { label: 'System Reliability', val: '99.98% Monitored', sub: 'Production SLA' }
+            ].map((item, idx) => (
+              <ScrollReveal key={idx} variant="up" delay={idx * 0.06}>
+                <GlassCard interactive className="p-6 h-full space-y-2">
+                  <div className="text-xs text-[#4b5546] font-medium">{item.label}</div>
+                  <div className="text-lg font-display font-semibold text-[#10150d]">{item.val}</div>
+                  <div className="text-xs text-[#00BAFF]">{item.sub}</div>
+                </GlassCard>
+              </ScrollReveal>
+            ))}
+          </div>
 
-            <ScrollStaggerItem variant="up">
-              <div className="h-full p-6 rounded-xl bg-[#ecf0f2] hover:bg-[#e6ebed] transition-all duration-300 hover:-translate-y-0.5 space-y-2">
-                <div className="text-xs text-[#5d6b72] font-medium">Operating Model</div>
-                <div className="text-lg font-semibold text-[#1f3038]">Global Remote</div>
-                <div className="text-xs text-[#0d7480]">Distributed Teams</div>
-              </div>
-            </ScrollStaggerItem>
-
-            <ScrollStaggerItem variant="up">
-              <div className="h-full p-6 rounded-xl bg-[#ecf0f2] hover:bg-[#e6ebed] transition-all duration-300 hover:-translate-y-0.5 space-y-2">
-                <div className="text-xs text-[#5d6b72] font-medium">Proprietary Software</div>
-                <div className="text-lg font-semibold text-[#1f3038]">6 Active Suites</div>
-                <div className="text-xs text-[#0d7480]">Continuous Releases</div>
-              </div>
-            </ScrollStaggerItem>
-
-            <ScrollStaggerItem variant="up">
-              <div className="h-full p-6 rounded-xl bg-[#ecf0f2] hover:bg-[#e6ebed] transition-all duration-300 hover:-translate-y-0.5 space-y-2">
-                <div className="text-xs text-[#5d6b72] font-medium">System Reliability</div>
-                <div className="text-lg font-semibold text-[#1f3038]">99.98% Monitored</div>
-                <div className="text-xs text-[#0d7480]">Production SLA</div>
-              </div>
-            </ScrollStaggerItem>
-          </ScrollStagger>
-
-          {/* Founders & Leadership Section */}
+          {/* Founding Leadership */}
           <div className="space-y-10">
             <ScrollReveal variant="up">
-              <div>
-                <h2 className="font-normal text-3xl sm:text-4xl text-[#1f3038] tracking-tight">
-                  Founding Leadership
-                </h2>
-                <p className="text-sm sm:text-base text-[#5d6b72] mt-2 max-w-xl">
-                  Led by systems architects and product engineers committed to software rigor, clean architecture, and commercial outcomes.
-                </p>
-              </div>
+              <SectionHeading
+                eyebrow="Leadership"
+                title="Founding Leadership"
+                description="Led by systems architects and product engineers committed to software rigor, clean architecture, and commercial outcomes."
+              />
             </ScrollReveal>
 
-            {/* 3 Co-Founders Cards with Stagger */}
-            <ScrollStagger className="grid grid-cols-1 md:grid-cols-3 gap-6" staggerDelay={0.1}>
-              {COMPANY_INFO.founders.map((founder, idx) => (
-                <ScrollStaggerItem key={idx} variant="up">
-                  <div
-                    className="h-full p-8 rounded-xl bg-[#ecf0f2] hover:bg-[#e6ebed] transition-all duration-300 hover:-translate-y-1 hover:shadow-sm space-y-6 flex flex-col justify-between"
-                  >
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {COMPANY_INFO.founders.map((f, idx) => (
+                <ScrollReveal key={idx} variant="up" delay={idx * 0.08}>
+                  <GlassCard interactive className="p-7 h-full flex flex-col justify-between space-y-6">
                     <div className="space-y-4">
-                      <div className="flex items-center justify-between">
-                        <div className="w-12 h-12 rounded bg-[#1f3038] text-white flex items-center justify-center font-bold text-base">
-                          {founder.initials}
+                      <div className="flex items-center gap-3.5">
+                        <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#00D4FF]/35 to-[#00BAFF]/20 border border-[#00BAFF]/30 text-[#10150d] flex items-center justify-center font-display font-bold text-sm shrink-0">
+                          {f.initials}
                         </div>
-                        <span className="text-xs font-medium text-[#0d7480] bg-[#f7f9fa] px-3 py-1 rounded">
-                          Co-Founder
-                        </span>
-                      </div>
-
-                      <div>
-                        <h3 className="font-semibold text-xl text-[#1f3038]">
-                          {founder.name}
-                        </h3>
-                        <div className="text-xs text-[#5d6b72] mt-0.5">
-                          {founder.role}
+                        <div>
+                          <h3 className="font-display font-semibold text-lg text-[#10150d]">{f.name}</h3>
+                          <div className="text-xs text-[#00BAFF] font-medium">{f.role}</div>
                         </div>
                       </div>
-
-                      <div className="pt-2">
-                        <div className="text-xs font-semibold text-[#0d7480] mb-1">
-                          Domain Focus
-                        </div>
-                        <p className="text-xs text-[#1f3038] font-medium leading-relaxed">
-                          {founder.focus}
-                        </p>
-                      </div>
-
-                      <p className="text-xs text-[#5d6b72] leading-relaxed">
-                        {founder.bio}
-                      </p>
+                      <p className="text-sm text-[#4b5546] leading-relaxed">{f.bio}</p>
                     </div>
 
-                    {/* Skills Pills */}
-                    <div className="pt-4 border-t border-[#d8e0e4] flex flex-wrap gap-1.5">
-                      {founder.skills.map((skill, sIdx) => (
+                    <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[#10150d]/10">
+                      {f.skills.map((skill, sIdx) => (
                         <span
                           key={sIdx}
-                          className="text-xs px-2.5 py-1 rounded bg-[#f7f9fa] text-[#1f3038] font-medium"
+                          className="px-2.5 py-1 rounded-lg bg-[#10150d]/[0.04] border border-[#10150d]/10 text-[11px] text-[#4b5546]"
                         >
                           {skill}
                         </span>
                       ))}
                     </div>
-                  </div>
-                </ScrollStaggerItem>
+                  </GlassCard>
+                </ScrollReveal>
               ))}
-            </ScrollStagger>
+            </div>
           </div>
 
-          {/* Differentiators Grid */}
+          {/* Engineering Principles */}
           <div className="space-y-8">
-            <ScrollReveal variant="up" className="space-y-2">
-              <h2 className="font-normal text-3xl sm:text-4xl text-[#1f3038] tracking-tight">
-                Engineering Principles
-              </h2>
-              <p className="text-sm sm:text-base text-[#5d6b72] max-w-xl">
-                The standards and practices that guide every software architecture we deliver.
-              </p>
+            <ScrollReveal variant="up">
+              <SectionHeading
+                eyebrow="Culture"
+                title="Engineering Principles"
+                description="Our non-negotiable standards across every system we design and deploy."
+              />
             </ScrollReveal>
 
-            <ScrollStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" staggerDelay={0.08}>
-              {WHY_XENOTRIX.map((p, idx) => (
-                <ScrollStaggerItem key={idx} variant="up">
-                  <div className="h-full p-6 rounded-xl bg-[#ecf0f2] hover:bg-[#e6ebed] transition-all duration-300 hover:-translate-y-1 space-y-3">
-                    <div className="text-xs font-semibold text-[#0d7480]">Principle 0{idx + 1}</div>
-                    <h3 className="font-semibold text-lg text-[#1f3038]">{p.title}</h3>
-                    <p className="text-sm text-[#5d6b72] leading-relaxed">{p.description}</p>
-                  </div>
-                </ScrollStaggerItem>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {WHY_XENOTRIX.map((item, idx) => (
+                <ScrollReveal key={idx} variant="up" delay={idx * 0.05}>
+                  <GlassCard interactive className="p-7 h-full flex flex-col justify-between space-y-4">
+                    <div className="space-y-2.5">
+                      <div className="text-xs font-semibold text-[#00BAFF]">0{idx + 1}</div>
+                      <h3 className="font-display font-semibold text-lg text-[#10150d]">{item.title}</h3>
+                      <p className="text-sm text-[#4b5546] leading-relaxed">{item.description}</p>
+                    </div>
+                    <div className="pt-3 border-t border-[#10150d]/10 text-xs font-semibold text-[#00BAFF]">
+                      {item.metric}
+                    </div>
+                  </GlassCard>
+                </ScrollReveal>
               ))}
-            </ScrollStagger>
+            </div>
           </div>
 
-          {/* Contact Banner */}
-          <ScrollReveal variant="up">
-            <div className="p-8 sm:p-12 rounded-xl bg-[#ecf0f2] flex flex-col md:flex-row items-center justify-between gap-6">
+          {/* Contact CTA */}
+          <ScrollReveal variant="scale">
+            <GlassPanel className="p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="space-y-2 max-w-xl">
-                <h3 className="font-normal text-2xl sm:text-3xl text-[#1f3038]">
-                  Partner directly with our engineering leads.
+                <h3 className="font-display font-medium text-2xl sm:text-3xl text-[#10150d]">
+                  Partner with Xenotrix Technologies.
                 </h3>
-                <p className="text-sm sm:text-base text-[#5d6b72]">
-                  Discuss system architecture, platform blueprints, or custom software development for your business.
+                <p className="text-sm sm:text-base text-[#4b5546]">
+                  Whether deploying our proprietary platforms or commissioning custom software, connect directly with our founding engineering team.
                 </p>
               </div>
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded bg-[#1f3038] hover:bg-[#0d7480] text-white font-medium text-sm transition-colors shrink-0"
-              >
-                <span>Schedule Technical Consultation</span>
+              <GlassButton to="/contact" variant="primary" className="shrink-0">
+                <span>Schedule Consultation</span>
                 <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
+              </GlassButton>
+            </GlassPanel>
           </ScrollReveal>
-
         </div>
       </div>
     </>

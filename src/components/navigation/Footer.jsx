@@ -1,240 +1,233 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Phone, MapPin } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import { COMPANY_INFO, PRODUCTS } from '../../data/companyData';
+
+const PalakkadClock = () => {
+  const [time, setTime] = useState('');
+  useEffect(() => {
+    const fmt = new Intl.DateTimeFormat('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true
+    });
+    const tick = () => setTime(fmt.format(new Date()));
+    tick();
+    const id = window.setInterval(tick, 30000);
+    return () => window.clearInterval(id);
+  }, []);
+  return <span>{time || 'IST'}</span>;
+};
 
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const [mail, setMail] = useState('');
+  const [mailState, setMailState] = useState('idle');
 
   const handleScrollTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const subscribe = async (e) => {
+    e.preventDefault();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.trim())) {
+      setMailState('invalid');
+      return;
+    }
+    setMailState('sending');
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/info@xenotrix.in', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          email: mail.trim(),
+          _subject: `Newsletter / Updates Subscription: ${mail.trim()}`,
+          _captcha: 'false'
+        })
+      });
+      if (res.ok) {
+        setMailState('done');
+        setMail('');
+      } else {
+        setMailState('error');
+      }
+    } catch {
+      setMailState('error');
+    }
+  };
+
   return (
-    <footer className="bg-[#ecf0f2] text-[#5d6b72] pt-20 pb-12 font-sans relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-        
-        {/* Top Tier */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8">
-          
-          {/* Brand Col */}
-          <div className="lg:col-span-4 space-y-6">
-            <Link
-              to="/"
-              onClick={handleScrollTop}
-              className="inline-block focus:outline-none"
-              aria-label="Xenotrix Technologies Home"
-            >
-              <img
-                src="/apple-touch-icon.png"
-                alt="Xenotrix Technologies"
-                className="h-10 w-auto object-contain"
-              />
-            </Link>
-
-            <p className="text-base text-[#1f3038] leading-relaxed max-w-sm">
-              Xenotrix Technologies develops software products, digital platforms, and intelligent automation solutions for modern businesses.
-            </p>
-
-            <div className="space-y-2.5 text-sm text-[#1f3038]">
-              <a
-                href="https://maps.google.com/?q=Mankara,+Palakkad,+Kerala,+India+678613"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 hover:text-[#0d7480] transition-colors"
-                title="View location on Google Maps"
+    <footer className="relative bg-[#0e1a10] text-[#edf1e6] pt-20 pb-8 font-sans overflow-hidden">
+      <div className="max-w-[1240px] mx-auto px-5 sm:px-10 space-y-12 relative z-10">
+        {/* Top Row: Newsletter + 4 Columns (matching Overstory .ovs-foot-top) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10">
+          {/* Newsletter */}
+          <div className="lg:col-span-5 space-y-6">
+            <form onSubmit={subscribe} noValidate>
+              <label
+                htmlFor="footer-mail"
+                className="block text-2xl sm:text-[28px] tracking-[-0.035em] leading-[1.15] font-medium max-w-[15em] text-[#edf1e6]"
               >
-                <MapPin className="w-3.5 h-3.5 text-[#0d7480] shrink-0" />
-                <span>Mankara, Palakkad, Kerala, India (678613)</span>
-              </a>
-
-              <a
-                href={`mailto:${COMPANY_INFO.email}`}
-                className="flex items-center gap-2 hover:text-[#0d7480] transition-colors"
-                title={`Send email to ${COMPANY_INFO.email}`}
-              >
-                <Mail className="w-3.5 h-3.5 text-[#0d7480] shrink-0" />
-                <span>{COMPANY_INFO.email}</span>
-              </a>
-
-              <a
-                href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, '')}`}
-                className="flex items-center gap-2 hover:text-[#0d7480] transition-colors"
-                title={`Call ${COMPANY_INFO.phone}`}
-              >
-                <Phone className="w-3.5 h-3.5 text-[#0d7480] shrink-0" />
-                <span>{COMPANY_INFO.phone}</span>
-              </a>
-            </div>
+                Field notes, once a month. What we learn shipping for businesses.
+              </label>
+              <div className="flex gap-2 mt-6 p-1.5 rounded-full bg-[#edf1e6]/[0.07] border border-[#edf1e6]/15 max-w-[440px] focus-within:border-[#00D4FF] transition-colors">
+                <input
+                  id="footer-mail"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="you@company.com"
+                  value={mail}
+                  onChange={(e) => {
+                    setMail(e.target.value);
+                    if (mailState !== 'sending') setMailState('idle');
+                  }}
+                  className="flex-1 min-w-0 bg-transparent border-0 text-[#edf1e6] placeholder-[#edf1e6]/45 text-[15px] px-4 outline-none"
+                />
+                <button
+                  type="submit"
+                  disabled={mailState === 'sending'}
+                  className="h-[44px] px-5 rounded-full bg-[#00D4FF] text-[#10150d] font-semibold text-sm hover:shadow-[0_10px_28px_-8px_#00D4FF] transition-shadow cursor-pointer disabled:opacity-60"
+                >
+                  {mailState === 'sending' ? 'Sending' : 'Subscribe'}
+                </button>
+              </div>
+              <p className="min-h-[24px] mt-2.5 text-sm text-[#edf1e6]/70" aria-live="polite">
+                {mailState === 'invalid'
+                  ? 'That email does not look right.'
+                  : mailState === 'error'
+                  ? 'Something went wrong. Try again?'
+                  : mailState === 'done'
+                  ? 'You are in. Thank you for subscribing.'
+                  : ''}
+              </p>
+            </form>
           </div>
 
-          {/* Proprietary Products Col */}
-          <div className="lg:col-span-3 space-y-4">
-            <Link
-              to="/products"
-              onClick={handleScrollTop}
-              className="text-sm font-semibold text-[#1f3038] hover:text-[#0d7480] transition-colors inline-block"
-            >
-              Proprietary Products
-            </Link>
-            <ul className="space-y-2 text-sm">
-              {PRODUCTS.map((prod) => (
-                <li key={prod.id}>
-                  <Link
-                    to={prod.ctaLink}
-                    onClick={handleScrollTop}
-                    className="hover:text-[#0d7480] transition-colors"
-                  >
-                    {prod.name}
+          {/* Link Columns */}
+          <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-8">
+            <div>
+              <p className="text-[13px] text-[#edf1e6]/50 mb-4">Company</p>
+              <ul className="space-y-2.5 text-[15px]">
+                <li>
+                  <Link to="/about" onClick={handleScrollTop} className="hover:text-[#00D4FF] transition-colors">
+                    About Xenotrix
                   </Link>
                 </li>
-              ))}
-            </ul>
-          </div>
+                <li>
+                  <Link to="/portfolio" onClick={handleScrollTop} className="hover:text-[#00D4FF] transition-colors">
+                    Client Portfolio
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/case-studies" onClick={handleScrollTop} className="hover:text-[#00D4FF] transition-colors">
+                    Case Studies
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/contact" onClick={handleScrollTop} className="hover:text-[#00D4FF] transition-colors">
+                    Contact
+                  </Link>
+                </li>
+              </ul>
+            </div>
 
-          {/* Engineering Services Col */}
-          <div className="lg:col-span-3 space-y-4">
-            <Link
-              to="/services"
-              onClick={handleScrollTop}
-              className="text-sm font-semibold text-[#1f3038] hover:text-[#0d7480] transition-colors inline-block"
-            >
-              Engineering Services
-            </Link>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link
-                  to="/services/custom-software-development"
-                  onClick={handleScrollTop}
-                  className="hover:text-[#0d7480] transition-colors"
-                >
-                  Custom Software Development
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/services/ai-automation"
-                  onClick={handleScrollTop}
-                  className="hover:text-[#0d7480] transition-colors"
-                >
-                  AI & Workflow Automation
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/services/web-application-development"
-                  onClick={handleScrollTop}
-                  className="hover:text-[#0d7480] transition-colors"
-                >
-                  Web & Mobile Applications
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/services/cloud-deployment"
-                  onClick={handleScrollTop}
-                  className="hover:text-[#0d7480] transition-colors"
-                >
-                  Cloud & High-Scale Systems
-                </Link>
-              </li>
-            </ul>
-          </div>
+            <div>
+              <p className="text-[13px] text-[#edf1e6]/50 mb-4">Services</p>
+              <ul className="space-y-2.5 text-[15px]">
+                <li>
+                  <Link to="/services/website-development" onClick={handleScrollTop} className="hover:text-[#00D4FF] transition-colors">
+                    Web Development
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/services/mobile-app-development" onClick={handleScrollTop} className="hover:text-[#00D4FF] transition-colors">
+                    Mobile Apps
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/services/ai-automation" onClick={handleScrollTop} className="hover:text-[#00D4FF] transition-colors">
+                    AI & Automation
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/services" onClick={handleScrollTop} className="hover:text-[#00D4FF] transition-colors">
+                    All Services
+                  </Link>
+                </li>
+              </ul>
+            </div>
 
-          {/* Quick Links Col */}
-          <div className="lg:col-span-2 space-y-4">
-            <Link
-              to="/about"
-              onClick={handleScrollTop}
-              className="text-sm font-semibold text-[#1f3038] hover:text-[#0d7480] transition-colors inline-block"
-            >
-              Company
-            </Link>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link
-                  to="/about"
-                  onClick={handleScrollTop}
-                  className="hover:text-[#0d7480] transition-colors"
-                >
-                  About Xenotrix
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/portfolio"
-                  onClick={handleScrollTop}
-                  className="hover:text-[#0d7480] transition-colors"
-                >
-                  Client Portfolio
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/case-studies"
-                  onClick={handleScrollTop}
-                  className="hover:text-[#0d7480] transition-colors"
-                >
-                  Selected Work
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/solutions"
-                  onClick={handleScrollTop}
-                  className="hover:text-[#0d7480] transition-colors"
-                >
-                  Solutions
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/industries"
-                  onClick={handleScrollTop}
-                  className="hover:text-[#0d7480] transition-colors"
-                >
-                  Industries
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/contact"
-                  onClick={handleScrollTop}
-                  className="hover:text-[#0d7480] transition-colors"
-                >
-                  Contact
-                </Link>
-              </li>
-            </ul>
-          </div>
+            <div>
+              <p className="text-[13px] text-[#edf1e6]/50 mb-4">Products</p>
+              <ul className="space-y-2.5 text-[15px]">
+                {PRODUCTS.slice(0, 3).map((prod) => (
+                  <li key={prod.id}>
+                    <Link to={prod.ctaLink} onClick={handleScrollTop} className="hover:text-[#00D4FF] transition-colors">
+                      {prod.name}
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link to="/products" onClick={handleScrollTop} className="hover:text-[#00D4FF] transition-colors">
+                    All Products
+                  </Link>
+                </li>
+              </ul>
+            </div>
 
+            <div>
+              <p className="text-[13px] text-[#edf1e6]/50 mb-4">Mankara, Palakkad</p>
+              <ul className="space-y-2.5 text-[15px]">
+                <li className="flex items-center gap-2 tabular-nums">
+                  <span className="w-[7px] h-[7px] rounded-full bg-[#4cbb3f]" />
+                  <PalakkadClock />
+                </li>
+                <li>
+                  <a href={`mailto:${COMPANY_INFO.email}`} className="hover:text-[#00D4FF] transition-colors break-all">
+                    {COMPANY_INFO.email}
+                  </a>
+                </li>
+                <li>
+                  <a href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, '')}`} className="hover:text-[#00D4FF] transition-colors">
+                    {COMPANY_INFO.phone}
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
 
+        {/* Full-Width Autumn Wordmark */}
+        <div
+          className="flex justify-center font-semibold tracking-[-0.07em] leading-[0.8] select-none pt-8 overflow-hidden text-transparent bg-clip-text bg-gradient-to-b from-[#00D4FF] to-[#00D4FF]/35"
+          style={{ fontSize: 'clamp(72px, 20vw, 290px)' }}
+          aria-hidden="true"
+        >
+          Xenotrix
+        </div>
 
         {/* Bottom Bar */}
-        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-[#1f3038]">
-          <div>
-            © {currentYear} Xenotrix Technologies. Founded in Mankara, Palakkad, Kerala. All rights reserved.
-          </div>
-          <div className="flex items-center gap-6 text-xs text-[#5d6b72]">
-            <Link
-              to="/privacy"
-              onClick={handleScrollTop}
-              className="hover:text-[#0d7480] transition-colors"
-            >
-              Privacy Policy
+        <div className="pt-6 border-t border-[#edf1e6]/12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[13.5px] text-[#edf1e6]/65">
+          <div>© {currentYear} Xenotrix Technologies</div>
+          <div>Innovative for Future • Kerala, India</div>
+          <div className="flex items-center gap-5">
+            <Link to="/privacy" onClick={handleScrollTop} className="hover:text-[#00D4FF] transition-colors">
+              Privacy
             </Link>
-            <span className="text-[#d8e0e4]">•</span>
-            <Link
-              to="/terms"
-              onClick={handleScrollTop}
-              className="hover:text-[#0d7480] transition-colors"
-            >
-              Terms of Service
+            <Link to="/terms" onClick={handleScrollTop} className="hover:text-[#00D4FF] transition-colors">
+              Terms
             </Link>
+            <button
+              type="button"
+              onClick={handleScrollTop}
+              className="inline-flex items-center gap-1.5 text-[#edf1e6] hover:text-[#00D4FF] transition-colors cursor-pointer"
+            >
+              <span>Back to top</span>
+              <ArrowUp className="w-3.5 h-3.5" />
+            </button>
           </div>
         </div>
-
       </div>
     </footer>
   );

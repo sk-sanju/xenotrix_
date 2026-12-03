@@ -1,327 +1,176 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
-import { 
-  ArrowRight, 
-  Menu, 
-  X, 
-  ChevronDown, 
-  Layers, 
-  BarChart3, 
-  CreditCard, 
-  Smartphone, 
-  GraduationCap, 
-  Users, 
-  Music,
-  Code2
-} from 'lucide-react';
-import { COMPANY_INFO, PRODUCTS, SERVICE_CATEGORIES } from '../../data/companyData';
+import { ArrowRight } from 'lucide-react';
+import { COMPANY_INFO } from '../../data/companyData';
+
+const OverstoryBrandMark = () => (
+  <svg className="w-[26px] h-[26px] text-[#00BAFF] shrink-0" viewBox="0 0 32 32" aria-hidden="true">
+    <g transform="translate(16 16)">
+      {Array.from({ length: 8 }, (_, i) => (
+        <path
+          key={i}
+          d="M0,-3 C2,-6.5 2,-11.5 0,-14.5 C-2,-11.5 -2,-6.5 0,-3Z"
+          fill="currentColor"
+          transform={`rotate(${i * 45})`}
+          opacity={i % 2 ? 0.65 : 1}
+        />
+      ))}
+    </g>
+  </svg>
+);
 
 export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState(null);
   const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 24);
     window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   useEffect(() => {
     setMobileMenuOpen(false);
-    setActiveDropdown(null);
   }, [location.pathname]);
 
-  const productIcons = {
-    xenocrm: BarChart3,
-    xenofin: CreditCard,
-    xenobiz: Smartphone,
-    xenoclass: GraduationCap,
-    xenohr: Users,
-    xenotune: Music
+  const isActive = (path) => {
+    if (path === '/') return location.pathname === '/';
+    return location.pathname.startsWith(path);
   };
+
+  const navLinks = [
+    { label: 'Home', to: '/' },
+    { label: 'Services', to: '/services' },
+    { label: 'Products', to: '/products' },
+    { label: 'Portfolio', to: '/portfolio' },
+    { label: 'About', to: '/about' },
+  ];
 
   return (
     <>
-      <header
-        className="fixed top-0 left-0 right-0 z-40 transition-colors duration-200 bg-[#f7f9fa]"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav className="flex items-center justify-between py-4">
-            
-            {/* Wordmark Logo */}
+      <header className="fixed top-0 left-0 right-0 z-50 h-[84px] flex items-center px-3 sm:px-7 pointer-events-none">
+        <div
+          className={`w-full max-w-[1240px] mx-auto pointer-events-auto h-[60px] px-[10px] pl-[18px] rounded-full flex items-center justify-between gap-5 transition-all duration-300 ${
+            scrolled
+              ? 'bg-[#f6f8f0]/75 backdrop-blur-xl backdrop-saturate-150 border border-[#10150d]/12 shadow-[0_10px_40px_-18px_rgba(10,20,8,0.35)]'
+              : 'bg-transparent border border-transparent shadow-none'
+          }`}
+        >
+          {/* Brand */}
+          <Link
+            to="/"
+            className="flex items-center gap-2.5 font-semibold text-[18px] tracking-[-0.02em] text-[#10150d] shrink-0"
+            aria-label="Xenotrix Technologies Home"
+          >
+            <OverstoryBrandMark />
+            <span>Xenotrix</span>
+          </Link>
+
+          {/* Center Pill Links */}
+          <nav
+            className={`hidden lg:flex items-center gap-1 p-1 rounded-full transition-all duration-300 ${
+              scrolled
+                ? 'bg-transparent shadow-none'
+                : 'bg-[#10150d]/75 backdrop-blur-md backdrop-saturate-150 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)]'
+            }`}
+            aria-label="Main"
+          >
+            {navLinks.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={`px-3.5 py-2 rounded-full text-[14.5px] font-medium transition-all duration-200 ${
+                  scrolled
+                    ? isActive(item.to)
+                      ? 'text-[#10150d] bg-[#10150d]/[0.09] opacity-100'
+                      : 'text-[#10150d]/78 hover:text-[#10150d] hover:bg-[#10150d]/[0.05]'
+                    : isActive(item.to)
+                      ? 'text-[#f6f8f0] bg-white/18 opacity-100'
+                      : 'text-[#f6f8f0]/90 hover:text-[#f6f8f0] hover:bg-white/10'
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          {/* Right CTA & Mobile Burger */}
+          <div className="flex items-center gap-2 shrink-0">
             <Link
-              to="/"
-              className="flex items-center focus:outline-none shrink-0"
-              aria-label="Xenotrix Technologies Home"
+              to="/contact"
+              className={`hidden sm:inline-flex items-center gap-2.5 h-[44px] px-[18px] rounded-full text-[14.5px] font-medium transition-all duration-300 group ${
+                scrolled
+                  ? 'bg-[#10150d] hover:bg-[#00BAFF] text-[#f6f8f0] shadow-[0_8px_24px_-10px_rgba(16,21,13,0.5)]'
+                  : 'bg-[#f6f8f0] hover:bg-[#00BAFF] text-[#10150d] hover:text-[#f6f8f0] border border-[#10150d]/12 shadow-[0_8px_24px_-10px_rgba(16,21,13,0.18)]'
+              }`}
             >
-              <img
-                src="/logo.jpeg"
-                alt="Xenotrix Technologies"
-                className="h-8 md:h-9 w-auto object-contain"
-              />
+              <span>Book a call</span>
+              <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
 
-            {/* Desktop Navigation Links */}
-            <div className="hidden lg:flex items-center gap-8 text-[15px] font-normal text-[#1f3038]">
-              
-              {/* Products Dropdown */}
-              <div
-                className="relative"
-                onMouseEnter={() => setActiveDropdown('products')}
-                onMouseLeave={() => setActiveDropdown(null)}
-              >
-                <Link
-                  to="/products"
-                  className={`flex items-center gap-1 py-1 transition-colors ${
-                    location.pathname.startsWith('/products') ? 'text-[#0d7480] font-medium' : 'text-[#1f3038] hover:text-[#0d7480]'
-                  }`}
-                >
-                  <span>Products</span>
-                  <ChevronDown className="w-3.5 h-3.5 text-[#5d6b72]" />
-                </Link>
-
-                <AnimatePresence>
-                  {activeDropdown === 'products' && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 6 }}
-                      transition={{ duration: 0.15 }}
-                      data-ui="navbar-menu"
-                      className="absolute top-full -left-12 w-[540px] pt-2"
-                    >
-                      <div className="p-5 rounded-lg bg-white border border-[#ecf0f2] shadow-sm space-y-4">
-                        <div className="flex items-center justify-between text-xs text-[#5d6b72]">
-                          <span className="font-medium text-[#1f3038]">Proprietary Software Suites</span>
-                          <Link to="/products" className="text-[#0d7480] hover:underline flex items-center gap-1 font-medium">
-                            <span>Index</span>
-                            <ArrowRight className="w-3 h-3" />
-                          </Link>
-                        </div>
-
-                        <div className="grid grid-cols-2 gap-2.5">
-                          {PRODUCTS.map((prod) => {
-                            const Icon = productIcons[prod.id] || Layers;
-                            return (
-                              <Link
-                                key={prod.id}
-                                to={prod.ctaLink}
-                                className="p-3 rounded bg-[#f7f9fa] hover:bg-[#ecf0f2] transition-colors flex items-start gap-3"
-                              >
-                                <div className="p-2 rounded bg-white text-[#0d7480] shrink-0">
-                                  <Icon className="w-4 h-4" />
-                                </div>
-                                <div className="min-w-0">
-                                  <div className="font-medium text-sm text-[#1f3038] truncate">
-                                    {prod.name}
-                                  </div>
-                                  <p className="text-xs text-[#5d6b72] truncate">
-                                    {prod.category}
-                                  </p>
-                                </div>
-                              </Link>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-
-              {/* Services Dropdown */}
-              <div
-                className="relative"
-                onMouseEnter={() => setActiveDropdown('services')}
-                onMouseLeave={() => setActiveDropdown(null)}
-              >
-                <Link
-                  to="/services"
-                  className={`flex items-center gap-1 py-1 transition-colors ${
-                    location.pathname.startsWith('/services') ? 'text-[#0d7480] font-medium' : 'text-[#1f3038] hover:text-[#0d7480]'
-                  }`}
-                >
-                  <span>Services</span>
-                  <ChevronDown className="w-3.5 h-3.5 text-[#5d6b72]" />
-                </Link>
-
-                <AnimatePresence>
-                  {activeDropdown === 'services' && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 6 }}
-                      transition={{ duration: 0.15 }}
-                      data-ui="navbar-menu"
-                      className="absolute top-full -left-16 w-[540px] pt-2"
-                    >
-                      <div className="p-5 rounded-lg bg-white border border-[#ecf0f2] shadow-sm space-y-4">
-                        <div className="flex items-center justify-between text-xs text-[#5d6b72]">
-                          <span className="font-medium text-[#1f3038]">Engineering Capabilities</span>
-                          <Link to="/services" className="text-[#0d7480] hover:underline flex items-center gap-1 font-medium">
-                            <span>All Services</span>
-                            <ArrowRight className="w-3 h-3" />
-                          </Link>
-                        </div>
-
-                        <div className="grid grid-cols-2 gap-2.5">
-                          {SERVICE_CATEGORIES.map((cat) => (
-                            <Link
-                              key={cat.id}
-                              to={`/services/${cat.slug}`}
-                              className="p-3 rounded bg-[#f7f9fa] hover:bg-[#ecf0f2] transition-colors space-y-1"
-                            >
-                              <div className="font-medium text-sm text-[#1f3038]">
-                                {cat.title}
-                              </div>
-                              <p className="text-xs text-[#5d6b72] line-clamp-1">
-                                {cat.tagline}
-                              </p>
-                            </Link>
-                          ))}
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-
-              <Link
-                to="/solutions"
-                className={`transition-colors ${
-                  location.pathname.startsWith('/solutions') ? 'text-[#0d7480] font-medium' : 'text-[#1f3038] hover:text-[#0d7480]'
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-expanded={mobileMenuOpen}
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              className="lg:hidden w-[42px] h-[42px] rounded-full flex flex-col justify-center items-center gap-[5px] text-[#10150d] hover:bg-[#10150d]/10 transition-colors cursor-pointer"
+            >
+              <span
+                className={`block w-[18px] h-[1.6px] bg-current rounded transition-transform duration-300 ${
+                  mobileMenuOpen ? 'translate-y-[3.3px] rotate-45' : ''
                 }`}
-              >
-                Solutions
-              </Link>
-
-              <Link
-                to="/industries"
-                className={`transition-colors ${
-                  location.pathname.startsWith('/industries') ? 'text-[#0d7480] font-medium' : 'text-[#1f3038] hover:text-[#0d7480]'
+              />
+              <span
+                className={`block w-[18px] h-[1.6px] bg-current rounded transition-transform duration-300 ${
+                  mobileMenuOpen ? '-translate-y-[3.3px] -rotate-45' : ''
                 }`}
-              >
-                Industries
-              </Link>
-
-              <Link
-                to="/portfolio"
-                className={`transition-colors ${
-                  location.pathname === '/portfolio' ? 'text-[#0d7480] font-medium' : 'text-[#1f3038] hover:text-[#0d7480]'
-                }`}
-              >
-                Portfolio
-              </Link>
-
-              <Link
-                to="/case-studies"
-                className={`transition-colors ${
-                  location.pathname.startsWith('/case-studies') ? 'text-[#0d7480] font-medium' : 'text-[#1f3038] hover:text-[#0d7480]'
-                }`}
-              >
-                Selected Work
-              </Link>
-
-              <Link
-                to="/about"
-                className={`transition-colors ${
-                  location.pathname === '/about' ? 'text-[#0d7480] font-medium' : 'text-[#1f3038] hover:text-[#0d7480]'
-                }`}
-              >
-                Company
-              </Link>
-            </div>
-
-            {/* Action Button */}
-            <div className="hidden lg:flex items-center gap-4">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-[#1f3038] hover:bg-[#0d7480] text-white text-sm font-medium transition-colors"
-              >
-                <span>Talk to Xenotrix</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-
-            {/* Mobile Menu Hamburger */}
-            <div className="lg:hidden flex items-center">
-              <button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2 rounded text-[#1f3038] hover:bg-[#ecf0f2] focus:outline-none"
-                aria-label="Toggle navigation menu"
-              >
-                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-              </button>
-            </div>
-
-          </nav>
+              />
+            </button>
+          </div>
         </div>
       </header>
 
-      {/* Mobile Drawer */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.15 }}
-            className="fixed inset-0 z-30 bg-[#f7f9fa] pt-24 px-6 pb-8 flex flex-col justify-between lg:hidden overflow-y-auto"
-          >
-            <div className="space-y-6">
-              <div className="text-xs text-[#5d6b72] pb-2 border-b border-[#ecf0f2]">
-                Navigation
-              </div>
-
-              <div className="flex flex-col gap-4 text-lg text-[#1f3038]">
-                <Link to="/" className="hover:text-[#0d7480] py-1 font-medium">
-                  Home
-                </Link>
-                <Link to="/products" className="hover:text-[#0d7480] py-1">
-                  Products
-                </Link>
-                <Link to="/services" className="hover:text-[#0d7480] py-1">
-                  Services
-                </Link>
-                <Link to="/solutions" className="hover:text-[#0d7480] py-1">
-                  Solutions
-                </Link>
-                <Link to="/industries" className="hover:text-[#0d7480] py-1">
-                  Industries
-                </Link>
-                <Link to="/portfolio" className="hover:text-[#0d7480] py-1">
-                  Portfolio
-                </Link>
-                <Link to="/case-studies" className="hover:text-[#0d7480] py-1">
-                  Selected Work
-                </Link>
-                <Link to="/about" className="hover:text-[#0d7480] py-1">
-                  Company
-                </Link>
-              </div>
-            </div>
-
-            <div className="space-y-4 pt-6">
-              <div className="text-sm text-[#1f3038]">
-                {COMPANY_INFO.systemStatus}
-              </div>
-
+      {/* Overstory Full-Screen Mobile Sheet */}
+      {mobileMenuOpen && (
+        <div
+          className="fixed inset-0 z-40 lg:hidden bg-[#f4f6f0] pt-28 px-7 pb-10 flex flex-col justify-between overflow-y-auto"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile Navigation"
+        >
+          <div className="flex flex-col gap-1.5">
+            {navLinks.map((item, idx) => (
               <Link
-                to="/contact"
-                className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded bg-[#1f3038] text-white font-medium text-sm hover:bg-[#0d7480] transition-colors"
+                key={item.to}
+                to={item.to}
+                className={`flex items-baseline gap-4 py-1.5 text-3xl sm:text-4xl font-medium tracking-[-0.04em] transition-colors ${
+                  isActive(item.to) ? 'text-[#00BAFF]' : 'text-[#10150d] hover:text-[#00BAFF]'
+                }`}
               >
-                <span>Talk to Xenotrix</span>
-                <ArrowRight className="w-4 h-4" />
+                <span className="text-xs tracking-normal text-[#4b5546] font-normal">
+                  0{idx + 1}
+                </span>
+                <span>{item.label}</span>
               </Link>
+            ))}
+          </div>
+
+          <div className="pt-8 space-y-4">
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2.5 h-[48px] px-6 rounded-full bg-[#10150d] text-[#f4f6f0] font-medium text-base"
+            >
+              <span>Book a call</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <div className="text-xs text-[#4b5546]">
+              {COMPANY_INFO.email} • {COMPANY_INFO.phone}
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+        </div>
+      )}
     </>
   );
 };

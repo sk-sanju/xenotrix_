@@ -1,97 +1,168 @@
-@import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Inter:wght@400;500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Work Sans', system-ui, -apple-system, sans-serif;
-  --font-display: 'Work Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', 'Work Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Inter', 'Work Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Bodoni Moda', Georgia, serif;
 }
 
 @layer base {
   :root {
-    --bg-primary: #f7f9fa;
-    --bg-surface: #ecf0f2;
-    --bg-surface-active: #e2e8eb;
-    --text-primary: #1f3038;
-    --text-muted: #5d6b72;
-    --accent: #0d7480;
-    --accent-ink: #ffffff;
+    --bg-primary: #f0f1f6;
+    --bg-card: #ffffff;
+    --accent-primary: #00BAFF;
+    --accent-soft: #272889;
+    --text-primary: #10150d;
+    --text-muted: #464a55;
   }
 
-  html, body {
+  html,
+  body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
+    overflow-x: clip;
     width: 100%;
     margin: 0;
     padding: 0;
     font-size: 16px;
     line-height: 1.55;
-    font-family: 'Work Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    scroll-behavior: smooth;
+    font-family: 'Inter', 'Work Sans', system-ui, -apple-system, sans-serif;
   }
 
-  img, svg, video, canvas, picture {
+  img,
+  svg,
+  video,
+  canvas,
+  picture {
     max-width: 100%;
     height: auto;
   }
 
-  button, a, input, select, textarea {
+  button,
+  a,
+  input,
+  select,
+  textarea {
     touch-action: manipulation;
   }
 }
 
-/* Custom Scrollbar - Minimal */
+/* Overstory Autumn Editorial Glass & Card Surfaces */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  border: 1px solid rgba(16, 21, 13, 0.12);
+  box-shadow: 0 20px 50px -24px rgba(16, 21, 13, 0.14);
+}
+
+.glass-card {
+  background: #ffffff;
+  border: 1px solid rgba(16, 21, 13, 0.12);
+  box-shadow: 0 8px 24px -14px rgba(16, 21, 13, 0.08);
+}
+
+.glass-card-interactive {
+  background: #ffffff;
+  border: 1px solid rgba(16, 21, 13, 0.12);
+  box-shadow: 0 8px 24px -14px rgba(16, 21, 13, 0.08);
+  transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.32s ease,
+    box-shadow 0.32s ease,
+    background 0.32s ease;
+}
+
+.glass-card-interactive:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 186, 255, 0.4);
+  box-shadow: 0 20px 44px -18px rgba(0, 186, 255, 0.16);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(16, 21, 13, 0.12);
+}
+
+.glass-input {
+  background: #ffffff;
+  border: 1px solid rgba(16, 21, 13, 0.15);
+  color: #10150d;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-input::placeholder {
+  color: #7b8274;
+}
+
+.glass-input:focus {
+  outline: none;
+  border-color: #272889;
+  box-shadow: 0 0 0 3px rgba(0, 186, 255, 0.14);
+}
+
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f7f9fa;
+  background: #f0f2f6;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d8e0e4;
-  border-radius: 3px;
+  background: rgba(0, 186, 255, 0.3);
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #aab8bf;
+  background: rgba(0, 186, 255, 0.55);
 }
 
-/* Smooth Section Entrances */
-@keyframes sectionEnter {
-  from {
-    opacity: 0.92;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.optimize-render {
-  animation: sectionEnter 0.4s ease-out both;
-}
-
-/* Focus States */
-a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline: 2px solid #0d7480;
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #272889;
   outline-offset: 2px;
 }
 
-@media (max-width: 640px) {
-  h1 {
-    font-size: clamp(2rem, 8vw, 2.75rem) !important;
-    line-height: 1.08 !important;
+@keyframes clientMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
+.animate-client-marquee {
+  display: flex;
+  width: max-content;
+  animation: clientMarquee 32s linear infinite;
+  will-change: transform;
+}
+
+.client-marquee-wrap:hover .animate-client-marquee {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
+  .animate-client-marquee {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+  }
+
+  *,
+  ::before,
+  ::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

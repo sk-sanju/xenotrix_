@@ -1,103 +1,116 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
-import { ScrollReveal, ScrollStagger, ScrollStaggerItem } from '../common/ScrollAnimations';
+import { ArrowRight, Compass, Eye, Sparkles } from 'lucide-react';
+import { ScrollReveal } from '../common/ScrollAnimations';
+import { GlassCard, GlassPanel, SectionHeading } from '../common/GlassUI';
+import { COMPANY_INFO } from '../../data/companyData';
 
 export const IntroStatement = () => {
   return (
-    <section className="py-24 bg-[#f7f9fa] relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <ScrollReveal variant="up" className="max-w-3xl mb-16 space-y-4">
-          <h2 className="font-normal text-3xl sm:text-5xl text-[#1f3038] tracking-tight">
-            How Xenotrix powers digital growth.
-          </h2>
-          <p className="text-base sm:text-lg text-[#5d6b72] leading-relaxed">
-            We develop proprietary software platforms while simultaneously engineering high-performance custom technology for forward-thinking enterprises.
-          </p>
-        </ScrollReveal>
+    <section id="about" className="py-24 sm:py-28 bg-[#F4F8FC] relative overflow-hidden">
+      {/* Decorative Geometric Elements */}
+      <div
+        className="hidden lg:block absolute top-16 right-12 w-40 h-40 rounded-full border border-[#00BAFF]/15 pointer-events-none"
+        aria-hidden="true"
+      />
+      <div
+        className="hidden lg:block absolute bottom-12 left-10 w-24 h-24 rounded-2xl border border-[#050C1F]/10 rotate-12 pointer-events-none"
+        aria-hidden="true"
+      />
 
-        {/* Dual Capability Columns with Staggered Scroll Animation */}
-        <ScrollStagger className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12" staggerDelay={0.12}>
-          
-          {/* Pillar 1: We Build Products */}
-          <ScrollStaggerItem variant="up">
-            <div className="h-full p-8 sm:p-10 rounded-xl bg-[#ecf0f2] hover:bg-[#e6ebed] transition-all duration-300 hover:-translate-y-1 hover:shadow-md flex flex-col justify-between space-y-8">
-              <div className="space-y-6">
-                <div>
-                  <h3 className="font-normal text-2xl sm:text-3xl text-[#1f3038] tracking-tight mb-3">
-                    We Build Products
-                  </h3>
-                  <p className="text-[#1f3038] text-base leading-relaxed">
-                    Our own commercial software platforms and intelligent business tools — including XenoCRM, XenoFin, XenoBiz, XenoClass, XenoHR, and Xenotune — engineered to simplify complex operations.
-                  </p>
-                </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 relative z-10">
+        {/* Asymmetric Editorial Top Row */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <ScrollReveal variant="up" className="lg:col-span-7 space-y-6">
+            <SectionHeading
+              eyebrow="About Xenotrix"
+              title="A modern technology & digital transformation company."
+              description={COMPANY_INFO.description}
+            />
 
-                <div className="space-y-3 pt-2">
-                  <div className="text-sm font-semibold text-[#1f3038]">
-                    Featured proprietary platforms:
-                  </div>
-                  <div className="grid grid-cols-2 gap-2 text-sm text-[#1f3038]">
-                    <div className="font-medium">• XenoCRM (Business OS)</div>
-                    <div className="font-medium">• XenoFin (Finance OS)</div>
-                    <div className="font-medium">• XenoBiz (Mobile Billing)</div>
-                    <div className="font-medium">• Xenotune (AI Audio)</div>
-                  </div>
-                </div>
-              </div>
+            <p className="text-sm sm:text-base text-[#4B5F7D] leading-relaxed max-w-2xl">
+              Founded in {COMPANY_INFO.founded} in Mankara, Palakkad, Kerala by Sanjay S, Abi C R, and Hari Govind, Xenotrix operates on a dual-engine model: building proprietary commercial software platforms while engineering bespoke, resilient systems for ambitious organizations.
+            </p>
 
-              <div className="pt-4">
-                <a
-                  href="#products"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#0d7480] hover:text-[#1f3038] transition-colors"
-                >
-                  <span>Explore All 6 Products</span>
-                  <ArrowRight className="w-4 h-4" />
-                </a>
-              </div>
+            <div className="pt-2">
+              <Link
+                to="/about"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#0082B8] hover:text-[#008C85] transition-colors group"
+              >
+                <span>Explore Company Philosophy & Leadership</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Link>
             </div>
-          </ScrollStaggerItem>
+          </ScrollReveal>
 
-          {/* Pillar 2: We Build For Businesses */}
-          <ScrollStaggerItem variant="up">
-            <div className="h-full p-8 sm:p-10 rounded-xl bg-[#ecf0f2] hover:bg-[#e6ebed] transition-all duration-300 hover:-translate-y-1 hover:shadow-md flex flex-col justify-between space-y-8">
-              <div className="space-y-6">
-                <div>
-                  <h3 className="font-normal text-2xl sm:text-3xl text-[#1f3038] tracking-tight mb-3">
-                    We Build For Businesses
-                  </h3>
-                  <p className="text-[#1f3038] text-base leading-relaxed">
-                    Full-lifecycle technology engineering: custom software, enterprise platforms, autonomous AI agents, multi-channel WhatsApp automation, and high-conversion web & mobile applications.
-                  </p>
-                </div>
-
-                <div className="space-y-3 pt-2">
-                  <div className="text-sm font-semibold text-[#1f3038]">
-                    Core engineering services:
-                  </div>
-                  <div className="grid grid-cols-2 gap-2 text-sm text-[#1f3038]">
-                    <div className="font-medium">• Custom Software & SaaS</div>
-                    <div className="font-medium">• AI Agents & Automation</div>
-                    <div className="font-medium">• Web & Flutter Mobile</div>
-                    <div className="font-medium">• Digital Modernization</div>
-                  </div>
-                </div>
+          {/* Right Editorial Glass Information Panel */}
+          <ScrollReveal variant="right" delay={0.1} className="lg:col-span-5">
+            <GlassPanel className="p-7 sm:p-8 space-y-5">
+              <div className="flex items-center justify-between border-b border-[#050C1F]/10 pb-4">
+                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#008C85]">
+                  Brand Philosophy
+                </span>
+                <Sparkles className="w-4 h-4 text-[#0082B8]" />
               </div>
 
-              <div className="pt-4">
-                <Link
-                  to="/services"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#0d7480] hover:text-[#1f3038] transition-colors"
-                >
-                  <span>Explore Engineering Services</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-          </ScrollStaggerItem>
+              <h3 className="font-display text-xl sm:text-2xl font-medium text-[#050C1F] leading-snug">
+                "Innovative for Future — technology engineered to outlast trends."
+              </h3>
 
-        </ScrollStagger>
+              <p className="text-sm text-[#4B5F7D] leading-relaxed">
+                We reject disposable templates and brittle prototypes. Every database schema, API gateway, and user interface is architected for maintainability, clarity, and commercial longevity.
+              </p>
+
+              <div className="grid grid-cols-2 gap-3 pt-2">
+                <div className="p-3.5 rounded-xl bg-white/75 border border-[#050C1F]/[0.08]">
+                  <div className="text-xs text-[#4B5F7D]">Founded</div>
+                  <div className="text-base font-semibold text-[#050C1F] mt-0.5">{COMPANY_INFO.founded}</div>
+                </div>
+                <div className="p-3.5 rounded-xl bg-white/75 border border-[#050C1F]/[0.08]">
+                  <div className="text-xs text-[#4B5F7D]">Base</div>
+                  <div className="text-base font-semibold text-[#050C1F] mt-0.5">Palakkad, Kerala</div>
+                </div>
+              </div>
+            </GlassPanel>
+          </ScrollReveal>
+        </div>
+
+        {/* Mission & Vision Glass Blocks */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          <ScrollReveal variant="up" delay={0.05}>
+            <GlassCard interactive className="p-8 h-full space-y-4">
+              <div className="w-11 h-11 rounded-xl bg-[#00BAFF]/15 border border-[#00BAFF]/30 text-[#0082B8] flex items-center justify-center">
+                <Compass className="w-5 h-5" />
+              </div>
+              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#0082B8]">
+                Our Mission
+              </div>
+              <h3 className="font-display text-2xl font-medium text-[#050C1F]">
+                Eliminate operational friction with dependable software.
+              </h3>
+              <p className="text-sm sm:text-base text-[#4B5F7D] leading-relaxed">
+                To empower businesses—from growing regional enterprises to modern SaaS teams—with scalable platforms, intelligent automation, and clean digital experiences that create measurable operational clarity.
+              </p>
+            </GlassCard>
+          </ScrollReveal>
+
+          <ScrollReveal variant="up" delay={0.12}>
+            <GlassCard interactive className="p-8 h-full space-y-4">
+              <div className="w-11 h-11 rounded-xl bg-[#00D4FF]/15 border border-[#00D4FF]/30 text-[#008C85] flex items-center justify-center">
+                <Eye className="w-5 h-5" />
+              </div>
+              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#008C85]">
+                Our Vision
+              </div>
+              <h3 className="font-display text-2xl font-medium text-[#050C1F]">
+                Shape tomorrow's digital infrastructure from Kerala to the world.
+              </h3>
+              <p className="text-sm sm:text-base text-[#4B5F7D] leading-relaxed">
+                To build a globally respected technology house originating in Kerala—known for proprietary software suites like XenoCRM and XenoFin alongside uncompromising custom software engineering.
+              </p>
+            </GlassCard>
+          </ScrollReveal>
+        </div>
       </div>
     </section>
   );

@@ -123,7 +123,7 @@ export const XenoBizPage = () => {
               </div>
 
               {/* Main Headline */}
-              <h1 className="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl text-white tracking-tight uppercase leading-[0.95]">
+              <h1 className="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl text-[#10150d] tracking-tight uppercase leading-[0.95]">
                 RUN YOUR BUSINESS. <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-violet-300 to-white">
                   FROM ONE PLACE.
@@ -152,7 +152,7 @@ export const XenoBizPage = () => {
 
                 <a
                   href="#overview"
-                  className="inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-white font-medium text-sm border border-white/10 transition-all duration-200"
+                  className="inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-[#10150d]/[0.04] hover:bg-[#10150d]/[0.06] text-[#10150d] font-medium text-sm border border-[#10150d]/12 transition-all duration-200"
                 >
                   <span>Explore the Product</span>
                   <ArrowDown className="w-4 h-4 text-zinc-400" />
@@ -160,7 +160,7 @@ export const XenoBizPage = () => {
               </div>
 
               {/* Development Stack Specs Pills */}
-              <div className="pt-4 border-t border-white/10 flex flex-wrap items-center gap-3 text-xs font-mono text-zinc-400">
+              <div className="pt-4 border-t border-[#10150d]/12 flex flex-wrap items-center gap-3 text-xs font-mono text-zinc-400">
                 <span className="text-cyan-400">TECH SPEC:</span>
                 <span>Flutter (Android & iOS)</span>
                 <span>•</span>
@@ -172,13 +172,13 @@ export const XenoBizPage = () => {
 
             {/* Hero Right Interactive Mobile Device Mockup Visual */}
             <div className="lg:col-span-6">
-              <div className="relative mx-auto max-w-sm rounded-[40px] bg-[#111116] border-4 border-white/15 p-4 shadow-2xl space-y-4">
+              <div className="relative mx-auto max-w-sm rounded-[40px] bg-[#111116] border-4 border-[#10150d]/12 p-4 shadow-2xl space-y-4">
                 
                 {/* Mobile Speaker Notch */}
-                <div className="w-28 h-4 rounded-full bg-black mx-auto border border-white/10" />
+                <div className="w-28 h-4 rounded-full bg-black mx-auto border border-[#10150d]/12" />
 
                 {/* Mobile Screen Switcher Tabs */}
-                <div className="flex justify-between gap-1 border-b border-white/10 pb-2 text-[10px] font-mono">
+                <div className="flex justify-between gap-1 border-b border-[#10150d]/12 pb-2 text-[10px] font-mono">
                   {[
                     { id: 'dashboard', label: 'Dashboard' },
                     { id: 'invoice', label: 'Invoice' },
@@ -191,7 +191,7 @@ export const XenoBizPage = () => {
                       className={`px-2 py-1 rounded transition-colors ${
                         activeScreen === s.id
                           ? 'bg-cyan-500/20 text-cyan-300 font-bold border border-cyan-500/40'
-                          : 'text-zinc-400 hover:text-white'
+                          : 'text-zinc-400 hover:text-[#10150d]'
                       }`}
                     >
                       {s.label}
@@ -203,10 +203,10 @@ export const XenoBizPage = () => {
                 <div className="p-4 rounded-2xl bg-black/70 border border-white/5 min-h-[380px] font-sans space-y-4">
                   {activeScreen === 'dashboard' && (
                     <div className="space-y-3 text-xs">
-                      <div className="flex items-center justify-between pb-2 border-b border-white/10">
+                      <div className="flex items-center justify-between pb-2 border-b border-[#10150d]/12">
                         <div>
                           <div className="text-[10px] text-zinc-400 font-mono">XENOBIZ MOBILE OS</div>
-                          <div className="font-bold text-white text-sm">Today's Business Summary</div>
+                          <div className="font-bold text-[#10150d] text-sm">Today's Business Summary</div>
                         </div>
                         <span className="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800/40 text-[9px] font-mono">
                           OFFLINE SYNC READY
@@ -226,7 +226,7 @@ export const XenoBizPage = () => {
 
                       <div className="p-3 rounded-xl bg-zinc-900 border border-white/5 space-y-2">
                         <div className="flex items-center justify-between text-[11px]">
-                          <span className="font-semibold text-white">Recent Transactions</span>
+                          <span className="font-semibold text-[#10150d]">Recent Transactions</span>
                           <span className="text-[9px] text-cyan-400 font-mono">View All</span>
                         </div>
                         <div className="flex justify-between text-[11px] text-zinc-300">
@@ -243,8 +243,8 @@ export const XenoBizPage = () => {
 
                   {activeScreen === 'invoice' && (
                     <div className="space-y-3 text-xs">
-                      <div className="flex items-center justify-between border-b border-white/10 pb-2">
-                        <span className="font-bold text-white text-sm">Create New Invoice</span>
+                      <div className="flex items-center justify-between border-b border-[#10150d]/12 pb-2">
+                        <span className="font-bold text-[#10150d] text-sm">Create New Invoice</span>
                         <span className="text-[10px] text-cyan-400 font-mono">#INV-8042</span>
                       </div>
                       <div className="space-y-2">
@@ -263,14 +263,14 @@ export const XenoBizPage = () => {
 
                   {activeScreen === 'customer' && (
                     <div className="space-y-3 text-xs">
-                      <div className="border-b border-white/10 pb-2">
-                        <div className="font-bold text-white text-sm">Customer Profile</div>
+                      <div className="border-b border-[#10150d]/12 pb-2">
+                        <div className="font-bold text-[#10150d] text-sm">Customer Profile</div>
                         <div className="text-[10px] text-zinc-400">Metro Wholesalers Ltd</div>
                       </div>
                       <div className="p-2.5 rounded-xl bg-zinc-900 border border-white/5 space-y-1.5 text-[11px]">
                         <div className="flex justify-between text-zinc-400">
                           <span>Total Ledger Value:</span>
-                          <span className="text-white font-bold">₹42,500</span>
+                          <span className="text-[#10150d] font-bold">₹42,500</span>
                         </div>
                         <div className="flex justify-between text-zinc-400">
                           <span>Outstanding Balance:</span>
@@ -286,17 +286,17 @@ export const XenoBizPage = () => {
 
                   {activeScreen === 'inventory' && (
                     <div className="space-y-3 text-xs">
-                      <div className="flex justify-between items-center border-b border-white/10 pb-2">
-                        <span className="font-bold text-white text-sm">Stock Inventory</span>
+                      <div className="flex justify-between items-center border-b border-[#10150d]/12 pb-2">
+                        <span className="font-bold text-[#10150d] text-sm">Stock Inventory</span>
                         <span className="text-[10px] text-amber-400 font-mono">2 Low Stock Alerts</span>
                       </div>
                       <div className="space-y-1.5">
                         <div className="p-2 rounded bg-zinc-900 flex justify-between text-[11px]">
-                          <span className="text-white">Wireless Scanner Model-X</span>
+                          <span className="text-[#10150d]">Wireless Scanner Model-X</span>
                           <span className="text-emerald-400">In Stock (42)</span>
                         </div>
                         <div className="p-2 rounded bg-zinc-900 flex justify-between text-[11px]">
-                          <span className="text-white">Thermal Receipt Paper 80mm</span>
+                          <span className="text-[#10150d]">Thermal Receipt Paper 80mm</span>
                           <span className="text-amber-400">Low Stock (5 left)</span>
                         </div>
                       </div>
@@ -316,10 +316,10 @@ export const XenoBizPage = () => {
           {/* =================================================================
               2. THE PROBLEM SECTION
           ================================================================== */}
-          <div id="overview" className="py-16 border-t border-white/10 space-y-12">
+          <div id="overview" className="py-16 border-t border-[#10150d]/12 space-y-12">
             <div className="text-center space-y-4 max-w-3xl mx-auto">
               <span className="text-xs font-mono text-amber-400 uppercase">OPERATIONAL FRAGMENTATION</span>
-              <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight uppercase">
+              <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#10150d] tracking-tight uppercase">
                 SMALL BUSINESSES SHOULDN'T NEED FIVE DIFFERENT APPS.
               </h2>
               <p className="text-base text-zinc-400">
@@ -347,7 +347,7 @@ export const XenoBizPage = () => {
             {/* Converged System Banner */}
             <div className="p-8 rounded-2xl bg-[#0A0A0D] border border-cyan-500/30 text-center space-y-4">
               <span className="text-xs font-mono text-cyan-400 uppercase">THE CONVERGENCE</span>
-              <h3 className="font-display font-extrabold text-3xl text-white">XenoBiz brings them together.</h3>
+              <h3 className="font-display font-extrabold text-3xl text-[#10150d]">XenoBiz brings them together.</h3>
               <p className="text-xs sm:text-sm text-zinc-400 max-w-xl mx-auto">
                 One simple mobile platform connecting daily operations, customer relationship ledgers, and WhatsApp communication into one unified flow.
               </p>
@@ -358,12 +358,12 @@ export const XenoBizPage = () => {
               3. CORE PRODUCT SYSTEM (01 RUN, 02 MANAGE, 03 GROW)
           ================================================================== */}
           <div className="space-y-16">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/10 pb-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#10150d]/12 pb-8">
               <div>
                 <span className="text-xs font-mono text-cyan-400 tracking-widest uppercase">
                   PRODUCT PILLARS // XENOBIZ
                 </span>
-                <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight mt-2 uppercase">
+                <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#10150d] tracking-tight mt-2 uppercase">
                   ONE BUSINESS. ONE SYSTEM.
                 </h2>
               </div>
@@ -377,7 +377,7 @@ export const XenoBizPage = () => {
               {XENOBIZ_DATA.pillars.map((pillar) => (
                 <div
                   key={pillar.num}
-                  className="p-8 rounded-2xl bg-[#0A0A0D] border border-white/10 hover:border-cyan-500/30 transition-all duration-300 space-y-6 flex flex-col justify-between group"
+                  className="p-8 rounded-2xl bg-[#0A0A0D] border border-[#10150d]/12 hover:border-cyan-500/30 transition-all duration-300 space-y-6 flex flex-col justify-between group"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
@@ -387,7 +387,7 @@ export const XenoBizPage = () => {
                       <span className="text-xs font-mono text-cyan-400 uppercase">{pillar.title}</span>
                     </div>
 
-                    <h3 className="font-display font-bold text-2xl text-white group-hover:text-cyan-300 transition-colors">
+                    <h3 className="font-display font-bold text-2xl text-[#10150d] group-hover:text-cyan-300 transition-colors">
                       {pillar.subtitle}
                     </h3>
 
@@ -408,10 +408,10 @@ export const XenoBizPage = () => {
           {/* =================================================================
               4. CORE FEATURES GRID
           ================================================================== */}
-          <div className="space-y-16 pt-8 border-t border-white/10">
+          <div className="space-y-16 pt-8 border-t border-[#10150d]/12">
             <div className="text-center space-y-4 max-w-3xl mx-auto">
               <span className="text-xs font-mono text-cyan-400 uppercase">DOCUMENTED CAPABILITIES</span>
-              <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight uppercase">
+              <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#10150d] tracking-tight uppercase">
                 EVERYTHING YOUR BUSINESS NEEDS
               </h2>
             </div>
@@ -420,12 +420,12 @@ export const XenoBizPage = () => {
               {XENOBIZ_DATA.features.map((feat) => (
                 <div
                   key={feat.id}
-                  className="p-6 rounded-2xl bg-[#0A0A0D] border border-white/10 space-y-3 group hover:border-cyan-500/30 transition-all"
+                  className="p-6 rounded-2xl bg-[#0A0A0D] border border-[#10150d]/12 space-y-3 group hover:border-cyan-500/30 transition-all"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-cyan-400">
+                  <div className="w-10 h-10 rounded-xl bg-[#10150d]/[0.04] border border-[#10150d]/12 flex items-center justify-center text-cyan-400">
                     <CheckCircle2 className="w-5 h-5" />
                   </div>
-                  <h3 className="font-display font-bold text-lg text-white group-hover:text-cyan-300 transition-colors">
+                  <h3 className="font-display font-bold text-lg text-[#10150d] group-hover:text-cyan-300 transition-colors">
                     {feat.title}
                   </h3>
                   <p className="text-xs text-zinc-400 leading-relaxed">
@@ -445,7 +445,7 @@ export const XenoBizPage = () => {
                 <MessageSquare className="w-3.5 h-3.5" />
                 <span>CORE DIFFERENTIATOR</span>
               </div>
-              <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight uppercase">
+              <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#10150d] tracking-tight uppercase">
                 YOUR BUSINESS ALREADY RUNS ON WHATSAPP.
               </h2>
               <p className="text-sm sm:text-base text-zinc-400">
@@ -471,7 +471,7 @@ export const XenoBizPage = () => {
               ))}
             </div>
 
-            <div className="pt-2 text-[11px] font-mono text-zinc-400 border-t border-white/10 flex items-center justify-between">
+            <div className="pt-2 text-[11px] font-mono text-zinc-400 border-t border-[#10150d]/12 flex items-center justify-between">
               <span>* Official WhatsApp Business Platform integrations labeled as: PLANNED / FUTURE</span>
               <span>DIRECT MESSAGING INTEGRATION</span>
             </div>
@@ -486,7 +486,7 @@ export const XenoBizPage = () => {
                 <WifiOff className="w-3.5 h-3.5" />
                 <span>RESILIENT ARCHITECTURE</span>
               </div>
-              <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight uppercase">
+              <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#10150d] tracking-tight uppercase">
                 BUSINESS DOESN'T STOP WHEN THE INTERNET DOES.
               </h2>
               <p className="text-sm sm:text-base text-zinc-400">
@@ -495,10 +495,10 @@ export const XenoBizPage = () => {
             </div>
 
             {/* Sync Diagram */}
-            <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono p-4 rounded-xl bg-black/60 border border-white/10">
+            <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono p-4 rounded-xl bg-black/60 border border-[#10150d]/12">
               <span className="text-red-400">NO INTERNET</span>
               <span>→</span>
-              <span className="text-white">CREATE INVOICE</span>
+              <span className="text-[#10150d]">CREATE INVOICE</span>
               <span>→</span>
               <span className="text-cyan-400">SAVE LOCALLY</span>
               <span>→</span>
@@ -511,15 +511,15 @@ export const XenoBizPage = () => {
           {/* =================================================================
               7. CUSTOMER ACTIVITY TIMELINE
           ================================================================== */}
-          <div className="space-y-10 pt-8 border-t border-white/10">
+          <div className="space-y-10 pt-8 border-t border-[#10150d]/12">
             <div className="space-y-4 max-w-3xl">
               <span className="text-xs font-mono text-cyan-400 uppercase">CUSTOMER LEDGER TIMELINE</span>
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-white uppercase">
+              <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#10150d] uppercase">
                 COMPLETE CUSTOMER HISTORY AT A GLANCE
               </h2>
             </div>
 
-            <div className="max-w-2xl mx-auto p-6 rounded-2xl bg-[#0A0A0D] border border-white/10 space-y-4 font-mono text-xs">
+            <div className="max-w-2xl mx-auto p-6 rounded-2xl bg-[#0A0A0D] border border-[#10150d]/12 space-y-4 font-mono text-xs">
               {[
                 { date: "09 AUG", title: "Invoice Created", detail: "₹4,500 (#XB-9021)", color: "text-cyan-400" },
                 { date: "09 AUG", title: "Payment Received", detail: "₹2,000 Cash Entry", color: "text-emerald-400" },
@@ -540,10 +540,10 @@ export const XenoBizPage = () => {
           {/* =================================================================
               8. MOBILE-FIRST EXPERIENCE & QUICK ACTIONS
           ================================================================== */}
-          <div className="space-y-10 pt-8 border-t border-white/10">
+          <div className="space-y-10 pt-8 border-t border-[#10150d]/12">
             <div className="text-center space-y-4 max-w-3xl mx-auto">
               <span className="text-xs font-mono text-cyan-400 uppercase">USER EXPERIENCE</span>
-              <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight uppercase">
+              <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#10150d] tracking-tight uppercase">
                 BUILT FOR THE PERSON BEHIND THE COUNTER.
               </h2>
               <p className="text-sm text-zinc-400">
@@ -559,7 +559,7 @@ export const XenoBizPage = () => {
                   className={`px-4 py-2.5 rounded-xl font-mono text-xs flex items-center gap-2 border ${
                     qa.highlight
                       ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40 font-bold'
-                      : 'bg-[#0A0A0D] text-zinc-300 border-white/10'
+                      : 'bg-[#0A0A0D] text-zinc-300 border-[#10150d]/12'
                   }`}
                 >
                   <PlusCircle className="w-3.5 h-3.5 text-cyan-400" />
@@ -572,22 +572,22 @@ export const XenoBizPage = () => {
           {/* =================================================================
               9. ROADMAP / DEVELOPMENT MILESTONES
           ================================================================== */}
-          <div className="space-y-12 pt-8 border-t border-white/10">
+          <div className="space-y-12 pt-8 border-t border-[#10150d]/12">
             <div className="text-center space-y-4">
               <span className="text-xs font-mono text-amber-400 uppercase">DEVELOPMENT PROGRESS</span>
-              <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight uppercase">
+              <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#10150d] tracking-tight uppercase">
                 BUILDING XENOBIZ
               </h2>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
               {XENOBIZ_DATA.roadmap.map((r, rIdx) => (
-                <div key={rIdx} className="p-5 rounded-2xl bg-[#0A0A0D] border border-white/10 space-y-3">
+                <div key={rIdx} className="p-5 rounded-2xl bg-[#0A0A0D] border border-[#10150d]/12 space-y-3">
                   <div className="flex justify-between items-center text-[10px] font-mono">
                     <span className="text-cyan-400">{r.phase}</span>
                     <span className="text-amber-400">{r.status}</span>
                   </div>
-                  <h3 className="font-display font-bold text-base text-white">{r.title}</h3>
+                  <h3 className="font-display font-bold text-base text-[#10150d]">{r.title}</h3>
                   <div className="space-y-1 text-xs text-zinc-400 pt-2 border-t border-white/5">
                     {r.items.map((it, iIdx) => (
                       <div key={iIdx}>• {it}</div>
@@ -601,10 +601,10 @@ export const XenoBizPage = () => {
           {/* =================================================================
               10. WAITLIST CTA FORM
           ================================================================== */}
-          <div id="waitlist" className="p-8 md:p-12 rounded-3xl bg-[#0A0A0D] border border-white/10 space-y-8 max-w-3xl mx-auto">
+          <div id="waitlist" className="p-8 md:p-12 rounded-3xl bg-[#0A0A0D] border border-[#10150d]/12 space-y-8 max-w-3xl mx-auto">
             <div className="text-center space-y-4">
               <span className="text-xs font-mono text-cyan-400 uppercase">EARLY ACCESS REGISTRATION</span>
-              <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-white uppercase">
+              <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#10150d] uppercase">
                 BE FIRST TO USE XENOBIZ.
               </h2>
               <p className="text-xs sm:text-sm text-zinc-400">
@@ -617,7 +617,7 @@ export const XenoBizPage = () => {
                 <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto">
                   <Check className="w-6 h-6" />
                 </div>
-                <h3 className="font-display font-bold text-2xl text-white">YOU'RE ON THE LIST.</h3>
+                <h3 className="font-display font-bold text-2xl text-[#10150d]">YOU'RE ON THE LIST.</h3>
                 <p className="text-xs text-zinc-400">Your registration has been transmitted to info@xenotrix.in.</p>
               </div>
             ) : (
@@ -629,7 +629,7 @@ export const XenoBizPage = () => {
                     placeholder="Your Name *"
                     value={waitlist.name}
                     onChange={(e) => setWaitlist({ ...waitlist, name: e.target.value })}
-                    className="px-4 py-3 rounded-xl bg-[#111116] border border-white/10 text-white text-xs focus:border-cyan-500 focus:outline-none"
+                    className="px-4 py-3 rounded-xl bg-[#111116] border border-[#10150d]/12 text-[#10150d] text-xs focus:border-cyan-500 focus:outline-none"
                   />
                   <input
                     type="email"
@@ -637,7 +637,7 @@ export const XenoBizPage = () => {
                     placeholder="Business Email *"
                     value={waitlist.email}
                     onChange={(e) => setWaitlist({ ...waitlist, email: e.target.value })}
-                    className="px-4 py-3 rounded-xl bg-[#111116] border border-white/10 text-white text-xs focus:border-cyan-500 focus:outline-none"
+                    className="px-4 py-3 rounded-xl bg-[#111116] border border-[#10150d]/12 text-[#10150d] text-xs focus:border-cyan-500 focus:outline-none"
                   />
                 </div>
 
@@ -645,7 +645,7 @@ export const XenoBizPage = () => {
                   <select
                     value={waitlist.businessType}
                     onChange={(e) => setWaitlist({ ...waitlist, businessType: e.target.value })}
-                    className="px-4 py-3 rounded-xl bg-[#111116] border border-white/10 text-white text-xs focus:border-cyan-500 focus:outline-none"
+                    className="px-4 py-3 rounded-xl bg-[#111116] border border-[#10150d]/12 text-[#10150d] text-xs focus:border-cyan-500 focus:outline-none"
                   >
                     <option value="Retail / Shop">Retail / Shop</option>
                     <option value="Wholesale">Wholesale</option>
@@ -659,18 +659,18 @@ export const XenoBizPage = () => {
                     placeholder="WhatsApp Number (Optional)"
                     value={waitlist.phone}
                     onChange={(e) => setWaitlist({ ...waitlist, phone: e.target.value })}
-                    className="px-4 py-3 rounded-xl bg-[#111116] border border-white/10 text-white text-xs focus:border-cyan-500 focus:outline-none"
+                    className="px-4 py-3 rounded-xl bg-[#111116] border border-[#10150d]/12 text-[#10150d] text-xs focus:border-cyan-500 focus:outline-none"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={status === 'submitting'}
-                  className="w-full py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 text-white font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-50"
+                  className="w-full py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 text-[#10150d] font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-50"
                 >
                   {status === 'submitting' ? (
                     <>
-                      <Loader2 className="w-4 h-4 animate-spin text-white" />
+                      <Loader2 className="w-4 h-4 animate-spin text-[#10150d]" />
                       <span>Transmitting...</span>
                     </>
                   ) : (
@@ -687,8 +687,8 @@ export const XenoBizPage = () => {
           {/* =================================================================
               11. FINAL PRODUCT CTA
           ================================================================== */}
-          <div className="py-16 border-t border-white/10 text-center space-y-6">
-            <h2 className="font-display font-extrabold text-4xl sm:text-6xl text-white tracking-tight uppercase">
+          <div className="py-16 border-t border-[#10150d]/12 text-center space-y-6">
+            <h2 className="font-display font-extrabold text-4xl sm:text-6xl text-[#10150d] tracking-tight uppercase">
               YOUR BUSINESS. ONE SIMPLE SYSTEM.
             </h2>
             <p className="text-sm sm:text-base text-zinc-400 max-w-xl mx-auto">
@@ -703,7 +703,7 @@ export const XenoBizPage = () => {
               </a>
               <Link
                 to="/"
-                className="px-6 py-3 rounded-xl bg-white/[0.04] text-white border border-white/10 text-xs font-mono hover:bg-white/[0.08]"
+                className="px-6 py-3 rounded-xl bg-[#10150d]/[0.04] text-[#10150d] border border-[#10150d]/12 text-xs font-mono hover:bg-[#10150d]/[0.06]"
               >
                 Back to Xenotrix →
               </Link>

@@ -1,42 +1,39 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check, Layers, Shield, Zap } from 'lucide-react';
 import { PRODUCTS } from '../../data/companyData';
 import { ScrollReveal } from '../common/ScrollAnimations';
+import { GlassPanel, GlassBadge, GlassButton, SectionHeading } from '../common/GlassUI';
 
 export const FeaturedProducts = () => {
   const [selectedProduct, setSelectedProduct] = useState(PRODUCTS[0]);
 
   return (
-    <section id="products" className="py-24 bg-[#f7f9fa] relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header with Scroll Reveal */}
+    <section id="products" className="py-24 sm:py-28 bg-[#F4F8FC] relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative z-10">
+        {/* Header */}
         <ScrollReveal variant="up">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-            <div className="space-y-4 max-w-2xl">
-              <h2 className="font-normal text-3xl sm:text-5xl text-[#1f3038] tracking-tight">
-                Our Products
-              </h2>
-              <p className="text-base sm:text-lg text-[#5d6b72] leading-relaxed">
-                Software platforms designed to simplify business, automate operations, and create dependable digital infrastructure.
-              </p>
-            </div>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <SectionHeading
+              eyebrow="Proprietary Products"
+              title="Commercial software suites built to scale."
+              description="Our flagship platforms—including XenoCRM, XenoFin, XenoBiz, XenoClass, XenoHR, and Xenotune—engineered for modern operational velocity."
+            />
 
             <Link
               to="/products"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#0d7480] hover:text-[#1f3038] transition-colors shrink-0"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#0082B8] hover:text-[#008C85] transition-colors shrink-0 group"
             >
-              <span>View Complete Product Index</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>View All 6 Products</span>
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
         </ScrollReveal>
 
-        {/* Product Selector Tab Rail with Scroll Reveal */}
-        <ScrollReveal variant="up" delay={0.1}>
-          <div className="flex flex-wrap gap-2.5 mb-10" role="tablist">
+        {/* Product Selector Tab Rail */}
+        <ScrollReveal variant="up" delay={0.08}>
+          <div className="flex flex-wrap gap-2.5" role="tablist">
             {PRODUCTS.map((prod) => {
               const isSelected = selectedProduct.id === prod.id;
               return (
@@ -45,156 +42,138 @@ export const FeaturedProducts = () => {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setSelectedProduct(prod)}
-                  className={`px-5 py-3 rounded-lg text-sm font-medium transition-all duration-200 cursor-pointer flex items-center gap-2 hover:-translate-y-0.5 ${
+                  className={`px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 cursor-pointer flex items-center gap-2 ${
                     isSelected
-                      ? 'bg-[#1f3038] text-white shadow-sm'
-                      : 'bg-[#ecf0f2] text-[#1f3038] hover:bg-[#e2e8eb]'
+                      ? 'bg-gradient-to-r from-[#00BAFF] to-[#00D4FF] text-[#050C1F] font-semibold shadow-[0_6px_24px_rgba(0,186,255,0.3)]'
+                      : 'glass-pill text-[#4B5F7D] hover:text-[#050C1F] hover:border-[#00BAFF]/40'
                   }`}
                 >
                   <span>{prod.name}</span>
-                  <span className={`text-sm ${isSelected ? 'text-white/70' : 'text-[#5d6b72]'}`}>
-                    · {prod.category}
-                  </span>
                 </button>
               );
             })}
           </div>
         </ScrollReveal>
 
-        {/* Showcase Panel for Selected Product with Scroll Entrance */}
-        <ScrollReveal variant="up" delay={0.16}>
-          <div className="rounded-xl bg-[#ecf0f2] p-8 sm:p-12 space-y-8">
+        {/* Glass Product Showcase Panel */}
+        <ScrollReveal variant="up" delay={0.14}>
+          <GlassPanel className="p-7 sm:p-12">
             <AnimatePresence mode="wait">
               <motion.div
                 key={selectedProduct.id}
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.25, ease: 'easeOut' }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.22, ease: 'easeOut' }}
                 className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
               >
-                
-                {/* Left Column: Product Information */}
+                {/* Left Column: Product Details */}
                 <div className="lg:col-span-6 space-y-6">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <GlassBadge variant="cyan">{selectedProduct.category}</GlassBadge>
+                    <GlassBadge variant="turquoise">{selectedProduct.statusLabel}</GlassBadge>
+                  </div>
+
                   <div>
-                    <h3 className="font-normal text-3xl sm:text-4xl text-[#1f3038] tracking-tight mb-2">
+                    <h3 className="font-display text-3xl sm:text-4xl font-semibold text-[#050C1F] tracking-tight">
                       {selectedProduct.name}
                     </h3>
-                    <div className="flex items-center gap-3 text-sm text-[#5d6b72] mb-3">
-                      <span className="font-medium text-[#0d7480]">
-                        {selectedProduct.category}
-                      </span>
-                      <span>•</span>
-                      <span>Status: <strong className="text-[#1f3038] font-medium">{selectedProduct.statusLabel}</strong></span>
-                    </div>
-                    <p className="text-[#0d7480] font-medium text-base mb-3">
+                    <p className="text-[#008C85] font-medium text-base mt-2">
                       {selectedProduct.tagline}
                     </p>
-                    <p className="text-[#1f3038] text-base leading-relaxed">
-                      {selectedProduct.description}
-                    </p>
                   </div>
 
-                  {/* Capabilities List */}
-                  <div className="space-y-3 pt-2">
-                    <div className="text-sm font-medium text-[#1f3038]">
-                      Core capabilities
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      {selectedProduct.features.map((feat, idx) => (
-                        <div key={idx} className="flex items-start gap-2 text-sm text-[#1f3038]">
-                          <Check className="w-4 h-4 text-[#0d7480] shrink-0 mt-0.5" />
-                          <span>{feat}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
+                  <p className="text-[#4B5F7D] text-sm sm:text-base leading-relaxed">
+                    {selectedProduct.description}
+                  </p>
 
-                  {/* Metrics Bar */}
-                  <div className="grid grid-cols-3 gap-3 pt-4">
-                    {selectedProduct.metrics.map((m, idx) => (
-                      <div key={idx} className="p-3.5 rounded bg-white space-y-1 shadow-xs">
-                        <div className="text-sm text-[#5d6b72]">{m.label}</div>
-                        <div className="text-sm font-semibold text-[#1f3038] tabular-nums truncate">{m.value}</div>
+                  {/* Features */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                    {selectedProduct.features.map((feat, idx) => (
+                      <div key={idx} className="flex items-start gap-2 text-sm text-[#050C1F]/90">
+                        <Check className="w-4 h-4 text-[#0082B8] shrink-0 mt-0.5" />
+                        <span>{feat}</span>
                       </div>
                     ))}
                   </div>
 
-                  {/* Action Buttons */}
-                  <div className="flex flex-wrap items-center gap-4 pt-2">
-                    <Link
-                      to={selectedProduct.ctaLink}
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded bg-[#1f3038] text-white font-medium text-sm hover:bg-[#0d7480] transition-colors"
-                    >
-                      <span>Explore {selectedProduct.name}</span>
+                  {/* Actions */}
+                  <div className="flex flex-wrap items-center gap-4 pt-3">
+                    <GlassButton to={selectedProduct.ctaLink} variant="primary">
+                      <span>View {selectedProduct.name}</span>
                       <ArrowRight className="w-4 h-4" />
-                    </Link>
+                    </GlassButton>
 
-                    <Link
-                      to="/contact"
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded bg-white text-[#1f3038] font-medium text-sm hover:bg-[#e2e8eb] transition-colors"
-                    >
-                      <span>Request Enterprise Demo</span>
-                    </Link>
+                    <GlassButton to="/contact" variant="secondary">
+                      <span>Request Demo</span>
+                    </GlassButton>
                   </div>
-
                 </div>
 
-                {/* Right Column: Clean Telemetry Interface Fragment */}
+                {/* Right Column: Glass Architecture & Tech Card */}
                 <div className="lg:col-span-6">
-                  <div
-                    data-ui="product-telemetry"
-                    className="p-6 sm:p-8 rounded-lg bg-[#1f3038] text-white space-y-6 shadow-md"
-                  >
-                    
-                    <div className="flex items-center justify-between pb-3 text-sm text-white/80 border-b border-white/10">
+                  <div className="rounded-2xl bg-white/75 border border-[#050C1F]/10 p-6 sm:p-8 space-y-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+                    <div className="flex items-center justify-between pb-3 border-b border-[#050C1F]/10 text-xs text-[#4B5F7D]">
                       <div className="flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                        <span className="w-2 h-2 rounded-full bg-[#00D4FF] shadow-[0_0_8px_#00D4FF]" />
                         <span>app.xenotrix.in/{selectedProduct.id}</span>
                       </div>
-                      <span className="text-xs bg-white/10 px-2 py-0.5 rounded">Production Stack</span>
+                      <span className="text-[#0082B8] font-semibold">Suite Architecture</span>
                     </div>
 
+                    {/* Metrics Strip from verified companyData */}
                     <div className="grid grid-cols-3 gap-3">
-                      <div className="p-3 rounded bg-white/5 space-y-1">
-                        <div className="text-sm text-white/70">Active sessions</div>
-                        <div className="text-base font-semibold tabular-nums text-white">1,420 / min</div>
-                        <div className="text-xs text-emerald-300">99.98% uptime</div>
+                      {selectedProduct.metrics.map((m, idx) => (
+                        <div
+                          key={idx}
+                          className="p-3.5 rounded-xl bg-white/75 border border-[#050C1F]/[0.08] space-y-1"
+                        >
+                          <div className="text-[11px] text-[#4B5F7D] truncate">{m.label}</div>
+                          <div className="text-sm sm:text-base font-semibold text-[#050C1F] truncate">
+                            {m.value}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Architecture Highlights */}
+                    <div className="space-y-2.5 text-xs sm:text-sm text-[#4B5F7D]">
+                      <div className="flex items-center gap-2.5">
+                        <Shield className="w-4 h-4 text-[#0082B8] shrink-0" />
+                        <span>Role-based access control & encrypted data pipelines</span>
                       </div>
-                      <div className="p-3 rounded bg-white/5 space-y-1">
-                        <div className="text-sm text-white/70">Latency</div>
-                        <div className="text-base font-semibold text-sky-300 tabular-nums">&lt; 20 ms</div>
-                        <div className="text-xs text-white/70">Zero packet drop</div>
+                      <div className="flex items-center gap-2.5">
+                        <Zap className="w-4 h-4 text-[#008C85] shrink-0" />
+                        <span>Real-time synchronization & modular API architecture</span>
                       </div>
-                      <div className="p-3 rounded bg-white/5 space-y-1">
-                        <div className="text-sm text-white/70">Security</div>
-                        <div className="text-base font-semibold text-white tabular-nums">TLS 1.3</div>
-                        <div className="text-xs text-white/70">Encrypted</div>
+                      <div className="flex items-center gap-2.5">
+                        <Layers className="w-4 h-4 text-[#0082B8] shrink-0" />
+                        <span>Customizable deployment for SME & enterprise teams</span>
                       </div>
                     </div>
 
-                    <div className="p-4 rounded bg-white/5 space-y-3">
-                      <div className="flex items-center justify-between text-sm text-white/80">
-                        <span>Engineered Stack</span>
-                        <span className="text-sky-300 font-medium">Ready for Enterprise</span>
+                    {/* Tech Stack Badges */}
+                    <div className="pt-3 border-t border-[#050C1F]/10 space-y-2">
+                      <div className="text-xs font-semibold uppercase tracking-wider text-[#4B5F7D]">
+                        Technology Stack
                       </div>
-                      <div className="flex flex-wrap gap-2 text-sm">
+                      <div className="flex flex-wrap gap-2">
                         {selectedProduct.techStack.map((tech, i) => (
-                          <span key={i} className="px-2.5 py-1 rounded bg-white/10 text-white font-medium text-xs">
+                          <span
+                            key={i}
+                            className="px-3 py-1 rounded-lg bg-[#050C1F]/[0.04] border border-[#050C1F]/10 text-xs text-[#050C1F] font-medium"
+                          >
                             {tech}
                           </span>
                         ))}
                       </div>
                     </div>
-
                   </div>
                 </div>
-
               </motion.div>
             </AnimatePresence>
-          </div>
+          </GlassPanel>
         </ScrollReveal>
-
       </div>
     </section>
   );

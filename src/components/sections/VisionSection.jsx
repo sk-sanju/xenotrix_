@@ -55,7 +55,7 @@ export const VisionSection = () => {
         >
           <Link
             to="/contact"
-            className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-slate-900 text-white font-bold text-sm tracking-wide hover:bg-cyan-600 transition-all duration-300 shadow-xl shadow-slate-900/10"
+            className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-slate-900 text-[#050C1F] font-bold text-sm tracking-wide hover:bg-cyan-600 transition-all duration-300 shadow-xl shadow-slate-900/10"
           >
             <span>Partner With Xenotrix</span>
             <ArrowRight className="w-4 h-4" />

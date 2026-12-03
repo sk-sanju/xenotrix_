@@ -1,130 +1,179 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Check } from 'lucide-react';
-import { SERVICE_CATEGORIES } from '../../data/companyData';
+import {
+  Globe,
+  Smartphone,
+  Cpu,
+  BarChart3,
+  Palette,
+  Server,
+  Workflow,
+  LifeBuoy,
+  Cloud,
+  TrendingUp,
+  ArrowRight
+} from 'lucide-react';
 import { ScrollReveal } from '../common/ScrollAnimations';
+import { GlassCard, SectionHeading } from '../common/GlassUI';
 
 export const WhatWeBuild = () => {
-  const [activeCategory, setActiveCategory] = useState(0);
+  const services = [
+    {
+      title: 'Web Development',
+      desc: 'High-speed, SEO-engineered websites and web platforms built with React, Next.js, and modern frontend architecture.',
+      tech: ['React', 'Next.js', 'Tailwind CSS'],
+      slug: '/services/website-development',
+      icon: Globe,
+      featured: true
+    },
+    {
+      title: 'Mobile App Development',
+      desc: 'Cross-platform iOS & Android applications with offline-first sync, smooth 60fps UI, and native device integrations.',
+      tech: ['Flutter', 'Dart', 'React Native'],
+      slug: '/services/mobile-app-development',
+      icon: Smartphone,
+      featured: true
+    },
+    {
+      title: 'AI Solutions & Integration',
+      desc: 'Custom LLM agents, RAG knowledge pipelines, and intelligent decision workflows integrated into your operations.',
+      tech: ['OpenAI / Claude', 'LangChain', 'PyTorch'],
+      slug: '/services/ai-automation',
+      icon: Cpu
+    },
+    {
+      title: 'Data Analytics & Business Intelligence',
+      desc: 'Real-time executive dashboards, telemetry warehouses, and automated financial & operational reporting.',
+      tech: ['PostgreSQL', 'ClickHouse', 'Python'],
+      slug: '/services/ai-intelligence',
+      icon: BarChart3
+    },
+    {
+      title: 'UI/UX Design',
+      desc: 'Research-driven design systems, interactive prototypes, and high-conversion digital product interfaces.',
+      tech: ['Design Systems', 'Figma', 'Prototyping'],
+      slug: '/services/digital-experience',
+      icon: Palette
+    },
+    {
+      title: 'Backend Development',
+      desc: 'Secure, high-throughput REST & GraphQL APIs, distributed microservices, and resilient database engineering.',
+      tech: ['FastAPI', 'Node.js', 'Django'],
+      slug: '/services/cloud-deployment',
+      icon: Server
+    },
+    {
+      title: 'Automation Solutions',
+      desc: 'WhatsApp Business API dispatch, CRM lead routing, and multi-channel workflow automation that eliminates manual work.',
+      tech: ['Webhooks', 'WhatsApp API', 'Pipelines'],
+      slug: '/services/ai-automation',
+      icon: Workflow
+    },
+    {
+      title: 'Project Development Support',
+      desc: 'Dedicated architectural consulting, legacy system modernization, and long-term engineering maintenance.',
+      tech: ['Architecture', 'Code Audits', 'SLA Support'],
+      slug: '/services/custom-software-development',
+      icon: LifeBuoy
+    },
+    {
+      title: 'SaaS Development',
+      desc: 'Multi-tenant cloud software platforms engineered with role-based access, billing, and horizontal scalability.',
+      tech: ['Multi-Tenant', 'Docker', 'Cloudflare'],
+      slug: '/services/web-application-development',
+      icon: Cloud
+    },
+    {
+      title: 'Digital Marketing & SEO',
+      desc: 'Technical SEO, structured Schema.org indexing, Meta Ads orchestration, and measurable conversion growth.',
+      tech: ['Technical SEO', 'Schema.org', 'Analytics'],
+      slug: '/services/digital-marketing-seo',
+      icon: TrendingUp
+    }
+  ];
 
   return (
-    <section id="services" className="py-24 bg-[#f7f9fa] relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header with Scroll Reveal */}
+    <section id="services" className="py-24 sm:py-28 bg-[#EAF2FA]/55 relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14 relative z-10">
+        {/* Header */}
         <ScrollReveal variant="up">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-            <div className="space-y-4 max-w-2xl">
-              <h2 className="font-normal text-3xl sm:text-5xl text-[#1f3038] tracking-tight">
-                Technology Services
-              </h2>
-              <p className="text-base sm:text-lg text-[#5d6b72] leading-relaxed">
-                From product engineering to autonomous AI automation, we build dependable technology around operational bottlenecks.
-              </p>
-            </div>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <SectionHeading
+              eyebrow="Engineering Services"
+              title="Full-spectrum technology capabilities."
+              description="Ten specialized practices spanning product engineering, AI integration, cloud backends, and measurable digital growth."
+            />
 
             <Link
               to="/services"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#0d7480] hover:text-[#1f3038] transition-colors shrink-0"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#0082B8] hover:text-[#008C85] transition-colors shrink-0 group"
             >
-              <span>Explore All 4 Pillars</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>Explore All Services</span>
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
         </ScrollReveal>
 
-        {/* Category Selector Tab Rail with Scroll Reveal */}
-        <ScrollReveal variant="up" delay={0.1}>
-          <div className="flex flex-wrap gap-2.5 mb-10" role="tablist">
-            {SERVICE_CATEGORIES.map((cat, idx) => {
-              const isSelected = activeCategory === idx;
-              return (
-                <button
-                  key={cat.id}
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => setActiveCategory(idx)}
-                  className={`px-5 py-3 rounded-lg text-sm font-medium transition-all duration-200 cursor-pointer flex items-center gap-2 hover:-translate-y-0.5 ${
-                    isSelected
-                      ? 'bg-[#1f3038] text-white shadow-sm'
-                      : 'bg-[#ecf0f2] text-[#1f3038] hover:bg-[#e2e8eb]'
-                  }`}
-                >
-                  <span>{cat.title}</span>
-                </button>
-              );
-            })}
-          </div>
-        </ScrollReveal>
-
-        {/* Category Detailed View with Scroll Reveal */}
-        <ScrollReveal variant="up" delay={0.16}>
-          <div className="p-8 sm:p-12 rounded-xl bg-[#ecf0f2] space-y-8">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeCategory}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.25, ease: 'easeOut' }}
-                className="space-y-8"
+        {/* Varied Bento Grid (2 Featured 6-col + 8 Balanced 3-col) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5">
+          {services.map((srv, idx) => {
+            const Icon = srv.icon;
+            const colSpan = srv.featured ? 'lg:col-span-6' : 'lg:col-span-3';
+            return (
+              <ScrollReveal
+                key={idx}
+                variant="up"
+                delay={(idx % 4) * 0.05}
+                className={colSpan}
               >
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-2">
-                  <div className="space-y-2">
-                    <h3 className="text-2xl sm:text-3xl font-normal text-[#1f3038] tracking-tight">
-                      {SERVICE_CATEGORIES[activeCategory].title}
-                    </h3>
-                    <p className="text-base text-[#1f3038] max-w-2xl">
-                      {SERVICE_CATEGORIES[activeCategory].tagline}
-                    </p>
-                  </div>
-
-                  <Link
-                    to={`/services/${SERVICE_CATEGORIES[activeCategory].slug}`}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded bg-[#0d7480] hover:bg-[#1f3038] text-white text-sm font-medium transition-colors shrink-0"
+                <Link to={srv.slug} className="block h-full group">
+                  <GlassCard
+                    interactive
+                    highlight={srv.featured}
+                    className={`p-6 sm:p-7 h-full flex flex-col justify-between space-y-5 ${
+                      srv.featured ? 'bg-gradient-to-br from-[#02213E]/65 to-[#050C1F]/80' : ''
+                    }`}
                   >
-                    <span>Explore Capability</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {SERVICE_CATEGORIES[activeCategory].services.map((srv, idx) => (
-                    <div
-                      key={idx}
-                      className="p-6 rounded-lg bg-white space-y-3 flex flex-col justify-between hover:shadow-sm transition-all duration-200 hover:-translate-y-0.5"
-                    >
-                      <div className="space-y-2">
-                        <div className="flex items-center gap-2 text-sm font-semibold text-[#1f3038]">
-                          <Check className="w-4 h-4 text-[#0d7480] shrink-0" />
-                          <span>{srv.name}</span>
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between">
+                        <div
+                          className={`w-11 h-11 rounded-xl flex items-center justify-center border transition-colors ${
+                            srv.featured
+                              ? 'bg-gradient-to-br from-[#00BAFF]/25 to-[#00D4FF]/15 border-[#00BAFF]/40 text-[#0082B8]'
+                              : 'bg-[#00BAFF]/10 border-[#00BAFF]/25 text-[#0082B8] group-hover:bg-[#00BAFF]/20'
+                          }`}
+                        >
+                          <Icon className="w-5 h-5" />
                         </div>
-                        <p className="text-sm text-[#5d6b72] leading-relaxed">
+                        <ArrowRight className="w-4 h-4 text-[#647896] group-hover:text-[#0082B8] group-hover:translate-x-1 transition-all" />
+                      </div>
+
+                      <div className="space-y-2">
+                        <h3 className="font-display text-xl font-medium text-[#050C1F] group-hover:text-[#0082B8] transition-colors">
+                          {srv.title}
+                        </h3>
+                        <p className="text-sm text-[#4B5F7D] leading-relaxed">
                           {srv.desc}
                         </p>
                       </div>
                     </div>
-                  ))}
-                </div>
 
-                {/* Tech Stack Chips */}
-                <div className="pt-4 border-t border-[#d8e0e4] flex flex-wrap items-center gap-2 text-xs">
-                  <span className="text-[#5d6b72] mr-2 font-medium">Stack utilized:</span>
-                  {SERVICE_CATEGORIES[activeCategory].tech.map((t, idx) => (
-                    <span
-                      key={idx}
-                      className="px-2.5 py-1 rounded bg-white text-[#1f3038] font-medium"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-        </ScrollReveal>
-
+                    <div className="flex flex-wrap gap-1.5 pt-2 border-t border-[#050C1F]/[0.08]">
+                      {srv.tech.map((t, i) => (
+                        <span
+                          key={i}
+                          className="px-2.5 py-0.5 rounded-md bg-[#050C1F]/[0.04] border border-[#050C1F]/[0.08] text-[11px] text-[#4B5F7D]"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </GlassCard>
+                </Link>
+              </ScrollReveal>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
