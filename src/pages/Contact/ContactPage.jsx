@@ -15,7 +15,7 @@ import { SEO } from '../../components/common/SEO';
 import { COMPANY_INFO } from '../../data/companyData';
 import { trackFormSubmission, trackWhatsAppClick, trackContactClick } from '../../utils/analytics';
 import { ScrollReveal } from '../../components/common/ScrollAnimations';
-import { GlassPanel, OverstoryPageHero } from '../../components/common/GlassUI';
+import { GlassCard, GlassSelect, OverstoryPageHero } from '../../components/common/GlassUI';
 
 export const ContactPage = () => {
   const [formData, setFormData] = useState({
@@ -25,14 +25,14 @@ export const ContactPage = () => {
     phone: '',
     country: 'India',
     service: 'Web Development',
-    budget: '$10K–$25K',
+    budget: '₹10K–₹25K',
     timeline: '1-2 Months',
     message: ''
   });
 
   const [status, setStatus] = useState('idle');
 
-  const budgetOptions = ['<$5K', '$5K–$10K', '$10K–$25K', '$25K–$50K', '$50K+'];
+  const budgetOptions = ['₹5K–₹10K', '₹10K–₹25K', '₹25K–₹50K', '₹50K+'];
 
   const serviceOptions = [
     'Web Development',
@@ -149,7 +149,7 @@ export const ContactPage = () => {
             {/* Direct Contact Options */}
             <div className="lg:col-span-5">
               <ScrollReveal variant="left">
-                <GlassPanel className="p-8 space-y-6">
+                <GlassCard interactive className="p-8 space-y-6">
                   <div>
                     <h3 className="font-display font-semibold text-xl text-[#10150d]">Direct Channels</h3>
                     <p className="text-sm text-[#4b5546] mt-1">Connect directly with our engineering office.</p>
@@ -213,14 +213,14 @@ export const ContactPage = () => {
                       <span>Guaranteed response within 24 business hours</span>
                     </div>
                   </div>
-                </GlassPanel>
+                </GlassCard>
               </ScrollReveal>
             </div>
 
             {/* Form Right Column */}
             <div className="lg:col-span-7">
               <ScrollReveal variant="right">
-                <GlassPanel className="p-8 sm:p-10">
+                <GlassCard interactive className="p-8 sm:p-10 !overflow-visible">
                   {status === 'success' ? (
                     <motion.div
                       initial={{ opacity: 0, scale: 0.98 }}
@@ -296,32 +296,26 @@ export const ContactPage = () => {
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div className="space-y-1.5">
-                          <label className="text-xs font-semibold text-[#4b5546]">Primary Engineering Need</label>
-                          <select
+                          <label htmlFor="contact-service" className="text-xs font-semibold text-[#4b5546]">
+                            Primary Engineering Need
+                          </label>
+                          <GlassSelect
+                            id="contact-service"
                             value={formData.service}
-                            onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                            className="w-full px-3.5 py-2.5 rounded-xl glass-input text-sm"
-                          >
-                            {serviceOptions.map((opt) => (
-                              <option key={opt} value={opt} className="bg-[#f4f6f0] text-[#10150d]">
-                                {opt}
-                              </option>
-                            ))}
-                          </select>
+                            onChange={(val) => setFormData({ ...formData, service: val })}
+                            options={serviceOptions}
+                          />
                         </div>
                         <div className="space-y-1.5">
-                          <label className="text-xs font-semibold text-[#4b5546]">Estimated Investment Range</label>
-                          <select
+                          <label htmlFor="contact-budget" className="text-xs font-semibold text-[#4b5546]">
+                            Estimated Investment Range
+                          </label>
+                          <GlassSelect
+                            id="contact-budget"
                             value={formData.budget}
-                            onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                            className="w-full px-3.5 py-2.5 rounded-xl glass-input text-sm"
-                          >
-                            {budgetOptions.map((opt) => (
-                              <option key={opt} value={opt} className="bg-[#f4f6f0] text-[#10150d]">
-                                {opt}
-                              </option>
-                            ))}
-                          </select>
+                            onChange={(val) => setFormData({ ...formData, budget: val })}
+                            options={budgetOptions}
+                          />
                         </div>
                       </div>
 
@@ -356,7 +350,7 @@ export const ContactPage = () => {
                       </button>
                     </form>
                   )}
-                </GlassPanel>
+                </GlassCard>
               </ScrollReveal>
             </div>
           </div>

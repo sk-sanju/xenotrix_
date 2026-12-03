@@ -1,9 +1,100 @@
-import React from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { ChevronDown, Check } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
 
 /**
  * Overstory Autumn Editorial UI Primitives for Subpages
  */
+
+export const GlassSelect = ({
+  value,
+  onChange,
+  options = [],
+  placeholder = 'Select an option',
+  className = '',
+  id
+}) => {
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (containerRef.current && !containerRef.current.contains(e.target)) {
+        setOpen(false);
+      }
+    };
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
+
+  return (
+    <div ref={containerRef} className={`relative ${open ? 'z-30' : 'z-10'} ${className}`}>
+      <button
+        id={id}
+        type="button"
+        onClick={() => setOpen((prev) => !prev)}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        className={`w-full px-3.5 py-2.5 rounded-xl glass-input text-sm text-left flex items-center justify-between gap-2 cursor-pointer transition-all duration-200 ${
+          open ? 'border-[#00BAFF] ring-2 ring-[#00BAFF]/20 bg-white' : 'hover:border-[#00BAFF]/50'
+        }`}
+      >
+        <span className={`truncate ${value ? 'text-[#10150d]' : 'text-[#4b5546]/70'}`}>
+          {value || placeholder}
+        </span>
+        <ChevronDown
+          className={`w-4 h-4 text-[#4b5546] shrink-0 transition-transform duration-200 ${
+            open ? 'rotate-180 text-[#00BAFF]' : ''
+          }`}
+        />
+      </button>
+
+      <AnimatePresence>
+        {open && (
+          <motion.ul
+            role="listbox"
+            initial={{ opacity: 0, y: -6, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.98 }}
+            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute left-0 right-0 mt-2 max-h-80 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden rounded-2xl bg-white/95 backdrop-blur-xl border border-[#10150d]/12 shadow-[0_20px_50px_-14px_rgba(16,21,13,0.2)] p-1.5 z-50 space-y-0.5"
+          >
+            {options.map((opt) => {
+              const selected = opt === value;
+              return (
+                <li key={opt} role="option" aria-selected={selected}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onChange(opt);
+                      setOpen(false);
+                    }}
+                    className={`w-full px-3 py-2 rounded-xl text-sm text-left flex items-center justify-between gap-2 cursor-pointer transition-colors duration-150 ${
+                      selected
+                        ? 'bg-[#00BAFF]/12 text-[#00BAFF] font-semibold'
+                        : 'text-[#10150d] hover:bg-[#00BAFF]/8 hover:text-[#00BAFF]'
+                    }`}
+                  >
+                    <span className="truncate">{opt}</span>
+                    {selected && <Check className="w-4 h-4 text-[#00BAFF] shrink-0" />}
+                  </button>
+                </li>
+              );
+            })}
+          </motion.ul>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
 
 export const GlassCard = ({
   children,
