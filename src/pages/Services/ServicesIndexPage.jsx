@@ -39,23 +39,6 @@ export const ServicesIndexPage = () => {
     { name: 'Services', item: '/services' }
   ];
 
-  const handleCardPointerMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const rx = (((y / rect.height) - 0.5) * -14).toFixed(2);
-    const ry = (((x / rect.width) - 0.5) * 14).toFixed(2);
-    e.currentTarget.style.setProperty('--mx', `${x}px`);
-    e.currentTarget.style.setProperty('--my', `${y}px`);
-    e.currentTarget.style.setProperty('--rx', `${rx}deg`);
-    e.currentTarget.style.setProperty('--ry', `${ry}deg`);
-  };
-
-  const handleCardPointerLeave = (e) => {
-    e.currentTarget.style.setProperty('--rx', '0deg');
-    e.currentTarget.style.setProperty('--ry', '0deg');
-  };
-
   return (
     <>
       <SEO
@@ -92,26 +75,11 @@ export const ServicesIndexPage = () => {
                 const indexLabel = String(idx + 1).padStart(2, '0');
                 return (
                   <ScrollReveal key={srv.id} variant="up" delay={(idx % 3) * 0.07}>
-                    <Link to={`/services/${srv.slug}`} className="block h-full group transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5">
+                    <Link to={`/services/${srv.slug}`} className="block h-full group">
                       <GlassCard
                         interactive
-                        onMouseMove={handleCardPointerMove}
-                        onMouseLeave={handleCardPointerLeave}
-                        style={{
-                          transform: 'perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))',
-                          willChange: 'transform'
-                        }}
-                        className="p-7 sm:p-8 h-full flex flex-col justify-between space-y-6 transition-all duration-300 ease-out hover:border-[#00BAFF]/45 hover:shadow-[0_24px_50px_-16px_rgba(0,186,255,0.22)]"
+                        className="p-7 sm:p-8 h-full flex flex-col justify-between space-y-6"
                       >
-                        {/* Cursor spotlight */}
-                        <div
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                          style={{
-                            background:
-                              'radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), rgba(0, 186, 255, 0.11), transparent 65%)'
-                          }}
-                        />
 
                         <div className="relative z-10 space-y-5">
                           <div className="flex items-center justify-between gap-3">
@@ -173,25 +141,11 @@ export const ServicesIndexPage = () => {
                 const Icon = categoryIcons[idx] || Code2;
                 return (
                   <ScrollReveal key={cat.id} variant="up" delay={idx * 0.07}>
-                    <Link to={`/services/${cat.slug}`} className="block h-full group transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5">
+                    <Link to={`/services/${cat.slug}`} className="block h-full group">
                       <GlassCard
                         interactive
-                        onMouseMove={handleCardPointerMove}
-                        onMouseLeave={handleCardPointerLeave}
-                        style={{
-                          transform: 'perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))',
-                          willChange: 'transform'
-                        }}
-                        className="p-8 h-full flex flex-col justify-between space-y-6 transition-all duration-300 ease-out hover:border-[#00BAFF]/45 hover:shadow-[0_24px_50px_-16px_rgba(0,186,255,0.22)]"
+                        className="p-8 h-full flex flex-col justify-between space-y-6"
                       >
-                        <div
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                          style={{
-                            background:
-                              'radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(0, 186, 255, 0.11), transparent 65%)'
-                          }}
-                        />
 
                         <div className="relative z-10 space-y-4">
                           <div className="flex items-center justify-between">

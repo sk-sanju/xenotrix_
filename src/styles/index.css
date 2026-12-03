@@ -66,32 +66,27 @@
 }
 
 .glass-card-interactive {
-  background: #ffffff;
+  background-color: #ffffff;
+  background-image: radial-gradient(
+    520px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(0, 186, 255, var(--spot-a, 0)) 0%,
+    rgba(0, 212, 255, var(--spot-b, 0)) 42%,
+    transparent 74%
+  );
   border: 1px solid rgba(16, 21, 13, 0.12);
   box-shadow: 0 8px 24px -14px rgba(16, 21, 13, 0.08);
   transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
     border-color 0.32s ease,
     box-shadow 0.32s ease,
-    background 0.32s ease;
+    background-color 0.32s ease;
 }
 
 .glass-card-interactive:hover {
+  --spot-a: 0.09;
+  --spot-b: 0.035;
   transform: translateY(-4px);
   border-color: rgba(0, 186, 255, 0.45);
   box-shadow: 0 24px 50px -16px rgba(0, 186, 255, 0.22);
-}
-
-.glass-card-spotlight {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 0.45s ease;
-  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), rgba(0, 186, 255, 0.11), transparent 65%);
-}
-
-.glass-card-interactive:hover .glass-card-spotlight {
-  opacity: 1;
 }
 
 .glass-pill {

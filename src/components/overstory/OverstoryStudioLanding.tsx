@@ -1880,9 +1880,8 @@ export default function OverstoryStudioLanding({
       {/* ---------------------------------------------------------- nav */}
       <header className="ovs-nav">
         <div className="ovs-nav-in">
-          <a className="ovs-brand" href="#top" onClick={(e) => { e.preventDefault(); root.current?.scrollIntoView({ behavior: still ? "auto" : "smooth" }) }}>
-            <BrandMark />
-            <span>{brand}</span>
+          <a className="ovs-brand" href="#top" aria-label={brand} onClick={(e) => { e.preventDefault(); root.current?.scrollIntoView({ behavior: still ? "auto" : "smooth" }) }}>
+            <img src="/assets/logo.webp" alt={brand} className="ovs-brand-logo" />
           </a>
           <nav className="ovs-links" aria-label="Main">
             {links.map((l) => (
@@ -2589,6 +2588,8 @@ const OVS_CSS = `
 .ovs-root[data-photo]:not([data-solid]):not([data-menu]) .ovs-links a{opacity:.92}
 .ovs-root[data-photo]:not([data-solid]):not([data-menu]) .ovs-links a[data-on]{background:rgba(255,255,255,.16)}
 .ovs-brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;letter-spacing:-.02em}
+.ovs-brand-logo{height:clamp(26px,2.4vw,32px);width:auto;object-fit:contain;display:block}
+.ovs-root[data-photo]:not([data-solid]):not([data-menu]) .ovs-brand-logo{filter:drop-shadow(0 1px 6px rgba(0,0,0,.32))}
 .ovs-brandmark{width:26px;height:26px;color:var(--ovs-accent)}
 .ovs-root[data-scheme="dark"] .ovs-brandmark{color:var(--ovs-soft)}
 .ovs-links{display:flex;gap:4px;margin:0 auto;padding:4px;border-radius:999px}

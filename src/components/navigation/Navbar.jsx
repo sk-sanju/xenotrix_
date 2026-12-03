@@ -1,31 +1,28 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { COMPANY_INFO } from '../../data/companyData';
 
-const OverstoryBrandMark = () => (
-  <svg className="w-[26px] h-[26px] text-[#00BAFF] shrink-0" viewBox="0 0 32 32" aria-hidden="true">
-    <g transform="translate(16 16)">
-      {Array.from({ length: 8 }, (_, i) => (
-        <path
-          key={i}
-          d="M0,-3 C2,-6.5 2,-11.5 0,-14.5 C-2,-11.5 -2,-6.5 0,-3Z"
-          fill="currentColor"
-          transform={`rotate(${i * 45})`}
-          opacity={i % 2 ? 0.65 : 1}
-        />
-      ))}
-    </g>
-  </svg>
-);
-
 export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const lastY = useRef(0);
   const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 24);
+    const handleScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      if (y <= 60) {
+        setHidden(false);
+      } else if (y - lastY.current > 6) {
+        setHidden(true);
+      } else if (lastY.current - y > 6) {
+        setHidden(false);
+      }
+      lastY.current = y;
+    };
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
@@ -33,6 +30,8 @@ export const Navbar = () => {
 
   useEffect(() => {
     setMobileMenuOpen(false);
+    setHidden(false);
+    lastY.current = 0;
   }, [location.pathname]);
 
   const isActive = (path) => {
@@ -50,7 +49,11 @@ export const Navbar = () => {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 h-[84px] flex items-center px-3 sm:px-7 pointer-events-none">
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 h-[84px] flex items-center px-3 sm:px-7 pointer-events-none transition-transform duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
+          hidden && !mobileMenuOpen ? '-translate-y-[110%]' : 'translate-y-0'
+        }`}
+      >
         <div
           className={`w-full max-w-[1240px] mx-auto pointer-events-auto h-[60px] px-[10px] pl-[18px] rounded-full flex items-center justify-between gap-5 transition-all duration-300 ${
             scrolled
@@ -61,11 +64,14 @@ export const Navbar = () => {
           {/* Brand */}
           <Link
             to="/"
-            className="flex items-center gap-2.5 font-semibold text-[18px] tracking-[-0.02em] text-[#10150d] shrink-0"
+            className="flex items-center shrink-0"
             aria-label="Xenotrix Technologies Home"
           >
-            <OverstoryBrandMark />
-            <span>Xenotrix</span>
+            <img
+              src="/assets/logo.webp"
+              alt="Xenotrix Technologies"
+              className="h-7 sm:h-8 w-auto object-contain"
+            />
           </Link>
 
           {/* Center Pill Links */}
@@ -73,7 +79,7 @@ export const Navbar = () => {
             className={`hidden lg:flex items-center gap-1 p-1 rounded-full transition-all duration-300 ${
               scrolled
                 ? 'bg-transparent shadow-none'
-                : 'bg-[#10150d]/75 backdrop-blur-md backdrop-saturate-150 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)]'
+                : 'bg-white/45 backdrop-blur-xl backdrop-saturate-150 border border-white/75 shadow-[0_8px_28px_-10px_rgba(16,21,13,0.12),inset_0_1px_0_rgba(255,255,255,0.7)]'
             }`}
             aria-label="Main"
           >
@@ -87,8 +93,8 @@ export const Navbar = () => {
                       ? 'text-[#10150d] bg-[#10150d]/[0.09] opacity-100'
                       : 'text-[#10150d]/78 hover:text-[#10150d] hover:bg-[#10150d]/[0.05]'
                     : isActive(item.to)
-                      ? 'text-[#f6f8f0] bg-white/18 opacity-100'
-                      : 'text-[#f6f8f0]/90 hover:text-[#f6f8f0] hover:bg-white/10'
+                      ? 'text-[#10150d] bg-white/85 shadow-[0_2px_10px_-4px_rgba(16,21,13,0.18)] opacity-100'
+                      : 'text-[#10150d]/78 hover:text-[#10150d] hover:bg-white/55'
                 }`}
               >
                 {item.label}
@@ -103,7 +109,7 @@ export const Navbar = () => {
               className={`hidden sm:inline-flex items-center gap-2.5 h-[44px] px-[18px] rounded-full text-[14.5px] font-medium transition-all duration-300 group ${
                 scrolled
                   ? 'bg-[#10150d] hover:bg-[#00BAFF] text-[#f6f8f0] shadow-[0_8px_24px_-10px_rgba(16,21,13,0.5)]'
-                  : 'bg-[#f6f8f0] hover:bg-[#00BAFF] text-[#10150d] hover:text-[#f6f8f0] border border-[#10150d]/12 shadow-[0_8px_24px_-10px_rgba(16,21,13,0.18)]'
+                  : 'bg-white/65 backdrop-blur-xl hover:bg-[#00BAFF] text-[#10150d] hover:text-[#f6f8f0] border border-white/80 hover:border-transparent shadow-[0_8px_24px_-10px_rgba(16,21,13,0.16)]'
               }`}
             >
               <span>Book a call</span>

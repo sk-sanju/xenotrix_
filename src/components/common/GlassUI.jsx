@@ -58,7 +58,6 @@ export const GlassCard = ({
       } ${highlight ? 'border-[#00BAFF]/40 bg-[#f2fbff]' : ''} ${className}`}
       {...props}
     >
-      {interactive && <div aria-hidden="true" className="glass-card-spotlight" />}
       {children}
     </div>
   );

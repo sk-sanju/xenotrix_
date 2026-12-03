@@ -9,11 +9,11 @@ export const HomePage = () => {
   const navigate = useNavigate();
 
   const xenotrixLogos = [
-    { name: 'Nivin Garments', type: 'heavy' },
-    { name: 'Pratheeksha', type: 'serif' },
-    { name: 'Sannidhanam', type: 'sans' },
-    { name: 'The VINES', type: 'serif' },
-    { name: 'ZEBA', type: 'heavy' }
+    { name: 'Nivin Garments', mark: 'watch', type: 'heavy' },
+    { name: 'Pratheeksha', mark: 'leaf', type: 'serif' },
+    { name: 'Sannidhanam', mark: 'knot', type: 'sans' },
+    { name: 'The VINES', mark: 'scribe', type: 'serif' },
+    { name: 'ZEBA', mark: 'venn', type: 'heavy' }
   ];
 
   const xenotrixStats = [
