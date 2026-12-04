@@ -154,9 +154,17 @@ export const GlassCard = ({
   );
 };
 
-export const GlassPanel = ({ children, className = '', ...props }) => {
+export const GlassPanel = ({ children, className = '', onMouseMove, ...props }) => {
+  const handlePointerMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    onMouseMove?.(e);
+  };
+
   return (
     <div
+      onMouseMove={handlePointerMove}
       className={`glass-panel rounded-[28px] relative overflow-hidden ${className}`}
       {...props}
     >

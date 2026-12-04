@@ -4,23 +4,6 @@ import { motion } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
 import { COMPANY_INFO, PRODUCTS } from '../../data/companyData';
 
-const PalakkadClock = () => {
-  const [time, setTime] = useState('');
-  useEffect(() => {
-    const fmt = new Intl.DateTimeFormat('en-IN', {
-      timeZone: 'Asia/Kolkata',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: true
-    });
-    const tick = () => setTime(fmt.format(new Date()));
-    tick();
-    const id = window.setInterval(tick, 30000);
-    return () => window.clearInterval(id);
-  }, []);
-  return <span>{time || 'IST'}</span>;
-};
-
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
   const [mail, setMail] = useState('');
@@ -204,10 +187,6 @@ export const Footer = () => {
             <div>
               <p className="text-[13px] text-[#edf1e6]/50 mb-4">Palakkad, Kerala, India</p>
               <ul className="space-y-2.5 text-[15px]">
-                <li className="flex items-center gap-2 tabular-nums">
-                  <span className="w-[7px] h-[7px] rounded-full bg-[#4cbb3f]" />
-                  <PalakkadClock />
-                </li>
                 <li>
                   <a href={`mailto:${COMPANY_INFO.email}`} className="hover:text-[#00D4FF] transition-colors break-all">
                     {COMPANY_INFO.email}

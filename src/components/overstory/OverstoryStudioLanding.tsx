@@ -1586,7 +1586,7 @@ export default function OverstoryStudioLanding({
           if (photoMode) {
             // the eye adjusting: the canopy comes into focus as it settles
             gsap.set(heroLayers[1], { autoAlpha: 1 })
-            gsap.fromTo(heroLayers[0], { autoAlpha: 0, scale: 1.24, rotate: -4, filter: "blur(18px) brightness(1.25)" }, { autoAlpha: 1, scale: 1, rotate: 0, filter: "blur(0px) brightness(1)", duration: 2.9, ease: "expo.out", clearProps: "filter" })
+            gsap.fromTo(heroLayers[0], { autoAlpha: 0, scale: 1.24, rotate: wide ? -4 : 0, filter: "blur(18px) brightness(1.25)" }, { autoAlpha: 1, scale: 1, rotate: 0, filter: "blur(0px) brightness(1)", duration: 2.9, ease: "expo.out", clearProps: "filter" })
             return
           }
           gsap.to(q("[data-hero] [data-sky]"), { scale: 1, duration: 2.6, ease: "expo.out" })
@@ -1601,7 +1601,7 @@ export default function OverstoryStudioLanding({
         if (photoMode) {
           // into the gap in the trees, with the near leaves rushing past out of focus
           rise
-            .to(heroZoom[0], { scale: 2.5, rotate: 6, ease: "power2.in", duration: 1 }, 0)
+            .to(heroZoom[0], { scale: 2.5, rotate: wide ? 6 : 0, ease: "power2.in", duration: 1 }, 0)
             .fromTo(heroZoom[1], { scale: 1.04, opacity: 0 }, { scale: 3.6, opacity: 1, ease: "power2.in", duration: 0.7 }, 0.04)
             .to(heroZoom[1], { opacity: 0, ease: "none", duration: 0.25 }, 0.74)
         } else {
@@ -1787,7 +1787,7 @@ export default function OverstoryStudioLanding({
           const fz = fin.querySelectorAll("[data-zoom]")
           if (fin.querySelector("[data-photo]")) {
             // the rise in reverse: down out of the sky, through the near leaves, into the ring
-            tl.fromTo(fz[0], { scale: 2.4, rotate: -6 }, { scale: 1, rotate: 0, ease: "power3.out", duration: 0.9 }, 0)
+            tl.fromTo(fz[0], { scale: 2.4, rotate: wide ? -6 : 0 }, { scale: 1, rotate: 0, ease: "power3.out", duration: 0.9 }, 0)
             tl.fromTo(fz[1], { scale: 3.4, opacity: 1 }, { scale: 1.05, opacity: 0, ease: "power3.out", duration: 0.7 }, 0)
           } else {
             const from = [1.5, 1.9, 2.5, 3.4]
@@ -2522,10 +2522,6 @@ export default function OverstoryStudioLanding({
                 <div>
                   <p>{ft.city}</p>
                   <ul>
-                    <li className="ovs-clock">
-                      <i />
-                      <Clock timeZone={ft.timeZone} />
-                    </li>
                     <li>
                       <a href={"mailto:" + email}>{email}</a>
                     </li>
@@ -2962,7 +2958,7 @@ const OVS_CSS = `
 
 /* responsive */
 @media (max-width:1020px){.ovs-links{display:none}.ovs-burger{display:flex}.ovs-nav-in{justify-content:space-between}.ovs-plans{grid-template-columns:1fr;max-width:520px}.ovs-stats{grid-template-columns:repeat(2,1fr);row-gap:40px}.ovs-foot-top{grid-template-columns:1fr}.ovs-svc-time{display:none}.ovs-svc-h button{grid-template-columns:44px 1fr 40px}.ovs-svc-body{grid-template-columns:44px 1fr}}
-@media (max-width:820px){.ovs-proc-grid{grid-template-columns:1fr}.ovs-tree-col{display:none}.ovs-step{opacity:1;min-height:0}.ovs-faq-grid{grid-template-columns:1fr}.ovs-foot-cols{grid-template-columns:repeat(2,1fr);row-gap:36px}.ovs-card-meta{grid-template-columns:1fr}.ovs-card-metric{text-align:left;align-items:flex-start}.ovs-svc-prev{display:none}}
+@media (max-width:820px){.ovs-sway-p{animation:none}.ovs-proc-grid{grid-template-columns:1fr}.ovs-tree-col{display:none}.ovs-step{opacity:1;min-height:0}.ovs-faq-grid{grid-template-columns:1fr}.ovs-foot-cols{grid-template-columns:repeat(2,1fr);row-gap:36px}.ovs-card-meta{grid-template-columns:1fr}.ovs-card-metric{text-align:left;align-items:flex-start}.ovs-svc-prev{display:none}}
 @media (max-width:560px){.ovs-root[data-photo] .ovs-copy::before{left:-4%;right:-4%;top:-14%;bottom:-14%}.ovs-copy{padding:0 16px}.ovs-nav-cta{display:none}.ovs-logo-row{column-gap:16px}.ovs-h1{font-size:clamp(28px,7.8vw,44px)}.ovs-quote figcaption{flex-wrap:wrap}.ovs-mock-phone{width:190px}.ovs-mk-kpis b{font-size:14px}.ovs-acc-item p{padding-right:0}}
 @media (prefers-reduced-motion:reduce){.ovs-sway,.ovs-sway-p,.ovs-status i,.ovs-clock i,.ovs-dapple i,.ovs-plan-ring,.ovs-cue-line::after,.ovs-sheet a,.ovs-clients-track{animation:none}.ovs-clients-track{flex-wrap:wrap;width:100%;justify-content:flex-start}.ovs-dots i{animation:none;transform:scaleX(1)}.ovs-fold,.ovs-svc-art,.ovs-svc-row::after,.ovs-svc-t,.ovs-seg-pill,.ovs-nav,.ovs-mock,.ovs-card-sun{transition:none}}
 `
