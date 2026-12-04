@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useEffect, useRef } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
 import { COMPANY_INFO, PRODUCTS } from '../../data/companyData';
 
@@ -24,6 +25,30 @@ export const Footer = () => {
   const currentYear = new Date().getFullYear();
   const [mail, setMail] = useState('');
   const [mailState, setMailState] = useState('idle');
+  const [wordmarkVisible, setWordmarkVisible] = useState(false);
+  const wordmarkRef = useRef(null);
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    setWordmarkVisible(false);
+    const el = wordmarkRef.current;
+    if (!el) return;
+    if (!('IntersectionObserver' in window)) {
+      setWordmarkVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setWordmarkVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [pathname]);
 
   const handleScrollTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -198,13 +223,32 @@ export const Footer = () => {
           </div>
         </div>
 
-        {/* Full-Width Autumn Wordmark */}
+        {/* Full-Width Wordmark (letter-by-letter rise animation matching Home) */}
         <div
-          className="flex justify-center font-semibold tracking-[-0.07em] leading-[0.8] select-none pt-8 overflow-hidden text-transparent bg-clip-text bg-gradient-to-b from-[#00D4FF] to-[#00D4FF]/35"
+          ref={wordmarkRef}
+          className="flex justify-center font-semibold tracking-[-0.07em] leading-[0.8] select-none pt-8 px-3 pb-[0.06em] overflow-hidden"
           style={{ fontSize: 'clamp(72px, 20vw, 290px)' }}
           aria-hidden="true"
         >
-          Xenotrix
+          {Array.from('Xenotrix').map((ch, i) => (
+            <span
+              key={i}
+              className="inline-block transition-transform duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:-translate-y-[6%]"
+            >
+              <motion.span
+                initial={{ y: '105%' }}
+                animate={wordmarkVisible ? { y: '0%' } : { y: '105%' }}
+                transition={{
+                  duration: 1.25,
+                  delay: i * 0.05,
+                  ease: [0.16, 1, 0.3, 1]
+                }}
+                className="inline-block text-transparent bg-clip-text bg-gradient-to-b from-[#00D4FF] to-[#00D4FF]/35"
+              >
+                {ch}
+              </motion.span>
+            </span>
+          ))}
         </div>
 
         {/* Bottom Bar */}

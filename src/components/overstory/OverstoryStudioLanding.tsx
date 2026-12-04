@@ -2632,10 +2632,10 @@ const OVS_CSS = `
 .ovs-stage{position:sticky;top:0;height:var(--ovs-h);min-height:560px;overflow:hidden;display:grid;place-items:center;color:var(--ovs-hero-ink)}
 .ovs-canopy{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#7ea9d6,#bcd6ec 60%,#dce9f3)}
 .ovs-root[data-scheme="dark"] .ovs-canopy{background:linear-gradient(180deg,#08102a,#1d2c5a 60%,#3e3466)}
-.ovs-photo{background:#6f8a3a}
+.ovs-photo{background:linear-gradient(180deg,#0c2233 0%,#0f354d 50%,#144968 100%)}
 .ovs-root[data-scheme="dark"] .ovs-photo{background:#0b1226}
 .ovs-photo .ovs-layer{inset:-3%}
-.ovs-photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 95% at 50% 48%,rgba(8,18,4,0) 52%,rgba(8,18,4,.3) 100%),linear-gradient(180deg,rgba(8,18,4,.22),rgba(8,18,4,0) 16%,rgba(8,18,4,0) 80%,rgba(8,18,4,.3))}
+.ovs-photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 95% at 50% 48%,rgba(6,18,28,0) 52%,rgba(6,18,28,.3) 100%),linear-gradient(180deg,rgba(6,18,28,.22),rgba(6,18,28,0) 16%,rgba(6,18,28,0) 80%,rgba(6,18,28,.3))}
 .ovs-pcv{object-fit:cover}
 .ovs-fore .ovs-zoom{opacity:0}
 .ovs-sway-p{animation:ovs-breathe 16s ease-in-out infinite alternate}
