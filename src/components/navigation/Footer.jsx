@@ -202,7 +202,7 @@ export const Footer = () => {
             </div>
 
             <div>
-              <p className="text-[13px] text-[#edf1e6]/50 mb-4">Mankara, Palakkad</p>
+              <p className="text-[13px] text-[#edf1e6]/50 mb-4">Palakkad, Kerala, India</p>
               <ul className="space-y-2.5 text-[15px]">
                 <li className="flex items-center gap-2 tabular-nums">
                   <span className="w-[7px] h-[7px] rounded-full bg-[#4cbb3f]" />

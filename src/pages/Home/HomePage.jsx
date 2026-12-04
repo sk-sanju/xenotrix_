@@ -202,7 +202,7 @@ export const HomePage = () => {
       <OverstoryStudioLanding
         brand="Xenotrix"
         season="autumn"
-        photo="/assets/hero-software.png"
+        photo="/assets/hero-software.webp"
         theme="light"
         themeToggle={false}
         seed={23}
