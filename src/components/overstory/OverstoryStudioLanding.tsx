@@ -244,7 +244,7 @@ export type OvsPalette = { shadow: Rgb; mid: Rgb; lit: Rgb; glow: Rgb; twig: Rgb
 
 const SEASONS = {
   summer: { shadow: [20, 38, 12], mid: [74, 114, 22], lit: [170, 202, 56], glow: [228, 240, 140], twig: [42, 38, 26], accent: "#3d6a12", soft: "#c4dc52", shape: 0.42 },
-  autumn: { shadow: [46, 20, 10], mid: [146, 62, 18], lit: [224, 138, 36], glow: [252, 210, 116], twig: [46, 30, 22], accent: "#00BAFF", soft: "#00D4FF", shape: 0.5 },
+  autumn: { shadow: [12, 36, 48], mid: [20, 96, 128], lit: [40, 178, 224], glow: [148, 234, 255], twig: [24, 42, 52], accent: "#00BAFF", soft: "#00D4FF", shape: 0.5 },
   blossom: { shadow: [92, 44, 64], mid: [192, 102, 138], lit: [242, 176, 200], glow: [255, 230, 238], twig: [56, 38, 42], accent: "#a33a64", soft: "#f3b1c9", shape: 0.66 },
 }
 

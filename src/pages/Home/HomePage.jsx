@@ -10,10 +10,10 @@ export const HomePage = () => {
 
   const xenotrixLogos = [
     { name: 'Nivin Garments', mark: 'watch', type: 'heavy' },
-    { name: 'Pratheeksha', mark: 'leaf', type: 'serif' },
-    { name: 'Sannidhanam', mark: 'knot', type: 'sans' },
-    { name: 'The VINES', mark: 'scribe', type: 'serif' },
-    { name: 'ZEBA', mark: 'venn', type: 'heavy' }
+    { name: 'Streevastoo', mark: 'scribe', type: 'serif' },
+    { name: 'Sivaram', mark: 'leaf', type: 'serif' },
+    { name: 'ZEBA', mark: 'venn', type: 'heavy' },
+    { name: 'The VINES', mark: 'scribe', type: 'serif' }
   ];
 
   const xenotrixStats = [
@@ -202,6 +202,7 @@ export const HomePage = () => {
       <OverstoryStudioLanding
         brand="Xenotrix"
         season="autumn"
+        photo="/assets/hero-software.png"
         theme="light"
         themeToggle={false}
         seed={23}
@@ -218,7 +219,7 @@ export const HomePage = () => {
           words: ['SaaS', 'Modern', 'Cloud', 'Growth'],
           tail: 'Businesses.',
           trusted: 'Trusted by regional & commercial partners',
-          cue: 'Scroll to rise above the trees'
+          cue: 'Scroll to rise above'
         }}
         logos={xenotrixLogos}
         clientLogos={CLIENT_LOGOS}
