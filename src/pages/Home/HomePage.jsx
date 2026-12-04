@@ -20,7 +20,7 @@ export const HomePage = () => {
     { value: 10, suffix: '+', label: 'client systems delivered' },
     { value: 6, label: 'proprietary software suites' },
     { value: 99.98, decimals: 2, suffix: '%', label: 'monitored production SLA' },
-    { value: 2025, label: 'founded in Palakkad, Kerala' }
+    { value: 2025, noComma: true, label: 'founded in Palakkad, Kerala' }
   ];
 
   const xenotrixServices = {

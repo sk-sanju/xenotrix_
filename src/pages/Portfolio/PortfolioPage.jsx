@@ -76,8 +76,8 @@ export const PortfolioPage = () => {
   return (
     <>
       <SEO
-        title="Client Portfolio & Engineering Showcases — Xenotrix Technologies"
-        description="Explore Xenotrix Technologies' client portfolio: mission-critical SaaS architectures, AI-powered automation pipelines, mobile apps (Flutter), and cloud microservices built for market leaders."
+        title="Client Portfolio & Worked Sectors — Xenotrix Technologies"
+        description="Explore Xenotrix Technologies' client portfolio across Fashion & Handlooms, Healthcare & Ayurveda, Food Manufacturing, and Commercial Trading in Kerala and beyond."
         canonical="https://xenotrix.in/portfolio"
         breadcrumbs={breadcrumbs}
       />
@@ -88,7 +88,7 @@ export const PortfolioPage = () => {
         title="Client deliverables and"
         serifWord="engineering"
         tail="proof."
-        description="From high-throughput ledgers and diagnostic platforms to autonomous WhatsApp dispatch engines and offline-first mobile apps."
+        description="Production websites, e-commerce platforms, WhatsApp automation, and digital growth systems built for partners across Fashion & Handlooms, Healthcare, Food Manufacturing, and Commercial Trading."
         breadcrumbs={breadcrumbs}
       >
         <div className="flex flex-wrap items-center gap-4">
@@ -361,7 +361,7 @@ export const PortfolioPage = () => {
                   All Client Engagements
                 </h2>
                 <p className="text-sm sm:text-base text-[#4b5546]">
-                  Filter by sector, domain, or search by specific technologies (e.g., Python, Flutter, FastAPI, Redis, React).
+                  Filter by worked sector or search by client name, industry, or stack (e.g., React, E-Commerce, WhatsApp API, Local SEO, Meta Ads).
                 </p>
               </div>
 

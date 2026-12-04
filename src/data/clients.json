@@ -2,7 +2,7 @@
   "stats": [
     { "value": "10+", "label": "Client Systems Delivered", "sub": "Commercial & Regional Businesses" },
     { "value": "99.98%", "label": "System SLA Reliability", "sub": "Zero-Downtime Architecture" },
-    { "value": "6+", "label": "Industry Sectors", "sub": "Retail, Healthcare, CleanTech & Fashion" },
+    { "value": "6+", "label": "Industry Sectors", "sub": "Fashion, Healthcare, Food & Trading" },
     { "value": "100%", "label": "Milestone Delivery Rate", "sub": "Agile & Transparent Sprints" }
   ],
   "logos": [
@@ -88,6 +88,17 @@
       "color": "from-amber-600 to-orange-700",
       "logo": "/client_logos/sannidhanam.png",
       "website": "https://www.sannidhanamtraders.in/"
+    },
+    {
+      "id": "tasto-cravix",
+      "name": "Tasto Cravix",
+      "category": "Food & Snacks Manufacturing",
+      "location": "Kerala",
+      "initials": "TC",
+      "color": "from-amber-500 to-orange-600",
+      "logo": "/client_logos/Cravix.png",
+      "website": "https://www.instagram.com/tastocravix/",
+      "description": "Kerala based Banana Chips, Halva, Pickles and Achappam manufacturing company."
     }
   ],
   "projects": [
@@ -321,6 +332,102 @@
       },
       "featured": false,
       "accentColor": "rose"
+    },
+    {
+      "id": "tasto-cravix-brand",
+      "title": "Tasto Cravix: Kerala Snacks Manufacturing Digital Presence & Growth",
+      "client": "Tasto Cravix",
+      "clientLogo": "/client_logos/Cravix.png",
+      "industry": "Food & Snacks Manufacturing",
+      "category": "Food & Manufacturing",
+      "location": "Kerala",
+      "year": "2025",
+      "engagementType": "Brand Presence & Digital Commerce Growth",
+      "liveUrl": "https://www.instagram.com/tastocravix/",
+      "heroMetric": "Direct Retail & Wholesale Inquiry Pipeline",
+      "tagline": "Digital brand showcase and customer acquisition pipeline for a Kerala-based Banana Chips, Halva, Pickles, and Achappam manufacturing company.",
+      "challenge": "Tasto Cravix needed a cohesive digital presence to showcase its authentic Kerala snacks—Banana Chips, Halva, Pickles, and Achappam—and convert retail shoppers and wholesale distributors into direct inquiries.",
+      "solution": "Built a structured social storefront (@tastocravix) paired with targeted regional campaigns and direct WhatsApp ordering workflows for retail packs and bulk distribution.",
+      "architecture": "Social commerce storefront, product showcase reels, and direct WhatsApp inquiry routing for retail and wholesale buyers.",
+      "techStack": ["Instagram Storefront", "Meta Ads", "WhatsApp Business", "Brand Creative", "Conversion Tracking"],
+      "deliverables": [
+        "Product showcase and digital storefront setup (@tastocravix)",
+        "Visual branding for Banana Chips, Halva, Pickles, and Achappam lines",
+        "Direct WhatsApp inquiry pipeline for retail and wholesale orders",
+        "Targeted regional digital campaigns across Kerala"
+      ],
+      "metrics": [
+        { "label": "Product Lines", "val": "4+ Core" },
+        { "label": "Inquiry Channels", "val": "WhatsApp & IG" },
+        { "label": "Market Reach", "val": "Pan-Kerala" },
+        { "label": "Order Flow", "val": "Direct" }
+      ],
+      "featured": false,
+      "accentColor": "amber"
+    },
+    {
+      "id": "sannidhanam-traders-web",
+      "title": "Sannidhanam Traders: Commercial Supply Web Platform",
+      "client": "Sannidhanam Traders",
+      "clientLogo": "/client_logos/sannidhanam.png",
+      "industry": "Trading & Commercial Supply",
+      "category": "Trading & Commercial",
+      "location": "Kerala",
+      "year": "2025",
+      "engagementType": "Web Engineering & Digital Presence",
+      "liveUrl": "https://www.sannidhanamtraders.in/",
+      "heroMetric": "Custom B2B Web Platform (sannidhanamtraders.in)",
+      "tagline": "Modern web platform and digital catalog engineered for a regional trading and commercial supply enterprise.",
+      "challenge": "Sannidhanam Traders required a fast, credible online presence where commercial buyers and supply partners could explore offerings and submit direct inquiries.",
+      "solution": "Engineered and deployed a responsive commercial website (sannidhanamtraders.in) with clear product categorization, technical SEO foundations, and direct contact routing.",
+      "architecture": "Responsive React web application, SEO metadata architecture, and streamlined buyer inquiry flow.",
+      "techStack": ["React", "Tailwind CSS", "Responsive UI", "Technical SEO", "Vercel Edge"],
+      "deliverables": [
+        "Custom commercial website (sannidhanamtraders.in)",
+        "Mobile-responsive catalog and company overview",
+        "Technical SEO and Google search indexing setup",
+        "Direct customer and B2B inquiry integration"
+      ],
+      "metrics": [
+        { "label": "Platform Uptime", "val": "99.9%" },
+        { "label": "Mobile Score", "val": "98+" },
+        { "label": "Page Speed", "val": "< 1s" },
+        { "label": "Deployment", "val": "Edge CDN" }
+      ],
+      "featured": false,
+      "accentColor": "amber"
+    },
+    {
+      "id": "the-vines-digital",
+      "title": "The VINES: Digital Web Platform & Commercial Presence",
+      "client": "The VINES",
+      "clientLogo": "/client_logos/the_vines.png",
+      "industry": "Commercial Partner",
+      "category": "Trading & Commercial",
+      "location": "Kerala",
+      "year": "2025",
+      "engagementType": "Web Platform & Brand Experience",
+      "liveUrl": "https://thevines.vercel.app/",
+      "heroMetric": "High-Speed Web Launch (thevines.vercel.app)",
+      "tagline": "Clean, high-performance web experience built for seamless customer discovery and commercial engagement.",
+      "challenge": "The VINES needed a fast, modern web presence tailored for mobile-first visitors and commercial partners.",
+      "solution": "Designed and shipped a responsive web platform hosted on edge infrastructure with crisp typography, fast asset delivery, and intuitive navigation.",
+      "architecture": "Modern React frontend deployed on global edge CDN with mobile-first responsive layouts.",
+      "techStack": ["React", "Tailwind CSS", "Edge CDN", "Responsive Design", "SEO"],
+      "deliverables": [
+        "Production web platform (thevines.vercel.app)",
+        "Responsive mobile and desktop UI",
+        "Optimized media and fast edge delivery",
+        "Direct partner and customer contact flow"
+      ],
+      "metrics": [
+        { "label": "Load Speed", "val": "< 800ms" },
+        { "label": "Uptime", "val": "99.9%" },
+        { "label": "Device Support", "val": "Mobile-First" },
+        { "label": "Hosting", "val": "Vercel Edge" }
+      ],
+      "featured": false,
+      "accentColor": "emerald"
     }
   ],
   "testimonials": [

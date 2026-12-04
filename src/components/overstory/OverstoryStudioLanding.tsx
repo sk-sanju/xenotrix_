@@ -455,8 +455,9 @@ function skyAt(stops: (number | Rgb)[][], t: number) {
   return stops[stops.length - 1][1] as Rgb
 }
 
-function formatNumber(v: number, decimals = 0) {
+function formatNumber(v: number, decimals = 0, noComma = false) {
   const s = v.toFixed(decimals)
+  if (noComma) return s
   const [i, d] = s.split(".")
   return i.replace(/\B(?=(\d{3})+(?!\d))/g, ",") + (d ? "." + d : "")
 }
@@ -1685,8 +1686,9 @@ export default function OverstoryStudioLanding({
           const to = Number(e.dataset.count)
           const dec = Number(e.dataset.dec || 0)
           const o = { v: 0 }
-          e.textContent = (e.dataset.pre || "") + formatNumber(0, dec) + (e.dataset.suf || "")
-          gsap.to(o, { v: to, duration: 2.2, ease: "expo.out", scrollTrigger: { trigger: e, start: "top 88%", once: true }, onUpdate: () => (e.textContent = (e.dataset.pre || "") + formatNumber(o.v, dec) + (e.dataset.suf || "")) })
+          const noComma = e.dataset.nocomma === "1"
+          e.textContent = (e.dataset.pre || "") + formatNumber(0, dec, noComma) + (e.dataset.suf || "")
+          gsap.to(o, { v: to, duration: 2.2, ease: "expo.out", scrollTrigger: { trigger: e, start: "top 88%", once: true }, onUpdate: () => (e.textContent = (e.dataset.pre || "") + formatNumber(o.v, dec, noComma) + (e.dataset.suf || "")) })
         })
         q(".ovs-stat-rule").forEach((el: Element) => gsap.fromTo(el, { scaleX: 0 }, { scaleX: 1, duration: 1.4, ease: "expo.inOut", scrollTrigger: { trigger: el, start: "top 90%", once: true } }))
 
@@ -2055,8 +2057,8 @@ export default function OverstoryStudioLanding({
                   {stats.map((s) => (
                     <div key={s.label} className="ovs-stat" data-rv>
                       <span className="ovs-stat-rule" />
-                      <dd data-count={s.value} data-dec={s.decimals || 0} data-pre={s.prefix || ""} data-suf={s.suffix || ""}>
-                        {(s.prefix || "") + formatNumber(s.value, s.decimals || 0) + (s.suffix || "")}
+                      <dd data-count={s.value} data-dec={s.decimals || 0} data-pre={s.prefix || ""} data-suf={s.suffix || ""} data-nocomma={(s as OvsStat & { noComma?: boolean }).noComma ? "1" : ""}>
+                        {(s.prefix || "") + formatNumber(s.value, s.decimals || 0, (s as OvsStat & { noComma?: boolean }).noComma) + (s.suffix || "")}
                       </dd>
                       <dt>{s.label}</dt>
                     </div>
