@@ -5,6 +5,7 @@ import {
   MessageSquare,
   Send,
   CheckCircle2,
+  AlertCircle,
   Loader2,
   MapPin,
   ShieldCheck,
@@ -18,7 +19,7 @@ import { ScrollReveal } from '../../components/common/ScrollAnimations';
 import { GlassCard, GlassSelect, OverstoryPageHero } from '../../components/common/GlassUI';
 
 export const ContactPage = () => {
-  const [formData, setFormData] = useState({
+  const initialFormData = {
     name: '',
     company: '',
     email: '',
@@ -28,9 +29,11 @@ export const ContactPage = () => {
     budget: '₹10K–₹25K',
     timeline: '1-2 Months',
     message: ''
-  });
+  };
 
+  const [formData, setFormData] = useState(initialFormData);
   const [status, setStatus] = useState('idle');
+  const [errorMessage, setErrorMessage] = useState('');
 
   const budgetOptions = ['₹5K–₹10K', '₹10K–₹25K', '₹25K–₹50K', '₹50K+'];
 
@@ -46,9 +49,19 @@ export const ContactPage = () => {
     'Digital Marketing & SEO'
   ];
 
+  const mailtoHref = `mailto:info@xenotrix.in?subject=${encodeURIComponent(
+    `Project Inquiry: ${formData.service}`
+  )}&body=${encodeURIComponent(
+    `Name: ${formData.name}\nEmail: ${formData.email}\nCompany: ${formData.company}\nPhone: ${formData.phone}\nService: ${formData.service}\nBudget: ${formData.budget}\n\nMessage:\n${formData.message}`
+  )}`;
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus('submitting');
+    setErrorMessage('');
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 12000);
 
     try {
       const response = await fetch('https://formsubmit.co/ajax/info@xenotrix.in', {
@@ -57,6 +70,7 @@ export const ContactPage = () => {
           'Content-Type': 'application/json',
           Accept: 'application/json'
         },
+        signal: controller.signal,
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
@@ -73,11 +87,20 @@ export const ContactPage = () => {
         })
       });
 
-      const resData = await response.json();
+      let resData = {};
+      try {
+        resData = await response.json();
+      } catch {
+        resData = {};
+      }
 
-      if (response.ok || resData.success === 'true' || resData.success === true) {
+      const isSuccess =
+        response.ok && (resData.success === 'true' || resData.success === true);
+
+      if (isSuccess) {
         setStatus('success');
         trackFormSubmission(formData.service, formData.budget);
+        setFormData(initialFormData);
         confetti({
           particleCount: 80,
           spread: 60,
@@ -85,13 +108,21 @@ export const ContactPage = () => {
           colors: ['#00BAFF', '#00D4FF', '#10150d']
         });
       } else {
-        throw new Error('Fallback');
+        setStatus('error');
+        setErrorMessage(
+          resData.message ||
+            'Unable to send your inquiry right now. Please try again or reach us directly via email or WhatsApp.'
+        );
       }
-    } catch {
-      const emailSubject = `Project Inquiry: ${formData.service}`;
-      const emailBody = `Name: ${formData.name}\nEmail: ${formData.email}\nCompany: ${formData.company}\nPhone: ${formData.phone}\nMessage: ${formData.message}`;
-      window.location.href = `mailto:info@xenotrix.in?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
-      setStatus('success');
+    } catch (err) {
+      setStatus('error');
+      setErrorMessage(
+        err?.name === 'AbortError'
+          ? 'The request timed out because the form server took too long to respond. Please try again or send your inquiry directly via email or WhatsApp.'
+          : 'Could not reach the form server. Please check your connection, try again, or send your inquiry directly via email or WhatsApp.'
+      );
+    } finally {
+      clearTimeout(timeoutId);
     }
   };
 
@@ -220,7 +251,7 @@ export const ContactPage = () => {
             {/* Form Right Column */}
             <div className="lg:col-span-7">
               <ScrollReveal variant="right">
-                <GlassCard interactive className="p-8 sm:p-10 !overflow-visible">
+                <GlassCard className="p-8 sm:p-10 !overflow-visible">
                   {status === 'success' ? (
                     <motion.div
                       initial={{ opacity: 0, scale: 0.98 }}
@@ -248,8 +279,10 @@ export const ContactPage = () => {
                     <form onSubmit={handleSubmit} className="space-y-5">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div className="space-y-1.5">
-                          <label className="text-xs font-semibold text-[#4b5546]">Your Name *</label>
+                          <label htmlFor="contact-name" className="text-xs font-semibold text-[#4b5546]">Your Name *</label>
                           <input
+                            id="contact-name"
+                            name="name"
                             type="text"
                             required
                             value={formData.name}
@@ -259,8 +292,10 @@ export const ContactPage = () => {
                           />
                         </div>
                         <div className="space-y-1.5">
-                          <label className="text-xs font-semibold text-[#4b5546]">Company / Entity</label>
+                          <label htmlFor="contact-company" className="text-xs font-semibold text-[#4b5546]">Company / Entity</label>
                           <input
+                            id="contact-company"
+                            name="company"
                             type="text"
                             value={formData.company}
                             onChange={(e) => setFormData({ ...formData, company: e.target.value })}
@@ -272,8 +307,10 @@ export const ContactPage = () => {
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div className="space-y-1.5">
-                          <label className="text-xs font-semibold text-[#4b5546]">Work Email *</label>
+                          <label htmlFor="contact-email" className="text-xs font-semibold text-[#4b5546]">Work Email *</label>
                           <input
+                            id="contact-email"
+                            name="email"
                             type="email"
                             required
                             value={formData.email}
@@ -283,8 +320,10 @@ export const ContactPage = () => {
                           />
                         </div>
                         <div className="space-y-1.5">
-                          <label className="text-xs font-semibold text-[#4b5546]">Phone / WhatsApp</label>
+                          <label htmlFor="contact-phone" className="text-xs font-semibold text-[#4b5546]">Phone / WhatsApp</label>
                           <input
+                            id="contact-phone"
+                            name="phone"
                             type="tel"
                             value={formData.phone}
                             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -320,8 +359,10 @@ export const ContactPage = () => {
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="text-xs font-semibold text-[#4b5546]">Project Brief / Objectives *</label>
+                        <label htmlFor="contact-message" className="text-xs font-semibold text-[#4b5546]">Project Brief / Objectives *</label>
                         <textarea
+                          id="contact-message"
+                          name="message"
                           required
                           rows={4}
                           value={formData.message}
@@ -330,6 +371,35 @@ export const ContactPage = () => {
                           className="w-full px-3.5 py-2.5 rounded-xl glass-input text-sm resize-none"
                         />
                       </div>
+
+                      {status === 'error' && (
+                        <div
+                          role="alert"
+                          className="flex items-start gap-3 p-4 rounded-xl bg-red-50 border border-red-200 text-red-900 text-xs leading-relaxed"
+                        >
+                          <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                          <div className="space-y-1.5">
+                            <p className="font-semibold">Submission failed</p>
+                            <p>{errorMessage}</p>
+                            <div className="flex flex-wrap gap-3 pt-1">
+                              <a
+                                href={mailtoHref}
+                                className="underline font-semibold hover:text-red-700"
+                              >
+                                Send via Email App
+                              </a>
+                              <a
+                                href="https://wa.me/919995544316"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="underline font-semibold hover:text-red-700"
+                              >
+                                Message on WhatsApp
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+                      )}
 
                       <button
                         type="submit"
