@@ -81,10 +81,33 @@ export const SEO = ({
       "url": "https://xenotrix.in",
       "logo": "https://xenotrix.in/assets/logo.jpeg",
       "image": "https://xenotrix.in/assets/og-image.jpg",
+      "foundingDate": COMPANY_INFO.founded,
       "description": COMPANY_INFO.description,
       "telephone": COMPANY_INFO.phone,
       "email": COMPANY_INFO.email,
       "priceRange": "$$$",
+      "knowsAbout": [
+        "Custom Software Development",
+        "SaaS Development",
+        "AI Solutions & Automation",
+        "LLM Agents & RAG Systems",
+        "Web Application Development",
+        "Flutter Mobile App Development",
+        "CRM & ERP Systems",
+        "E-Commerce Development",
+        "Technical SEO",
+        "Cloud Infrastructure & DevOps"
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": COMPANY_INFO.phone,
+          "email": COMPANY_INFO.email,
+          "contactType": "sales",
+          "areaServed": ["IN", "AE", "Worldwide"],
+          "availableLanguage": ["en", "ml"]
+        }
+      ],
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Mankara",
@@ -247,6 +270,7 @@ export const SEO = ({
       "@id": "https://xenotrix.in/#website",
       "url": "https://xenotrix.in",
       "name": "Xenotrix Technologies",
+      "inLanguage": "en-IN",
       "description": COMPANY_INFO.description,
       "publisher": {
         "@id": "https://xenotrix.in/#organization"

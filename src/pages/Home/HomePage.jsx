@@ -193,11 +193,26 @@ export const HomePage = () => {
     }
   };
 
+  const homeFaqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a
+      }
+    }))
+  };
+
   return (
     <>
       <SEO
         title="Xenotrix Technologies — Innovative for Future | Software, AI & Digital Solutions"
         description="Xenotrix Technologies builds proprietary software products (XenoCRM, XenoFin, XenoBiz, XenoClass, XenoHR, Xenotune) and custom AI, web, mobile, and automation solutions in Mankara, Palakkad, Kerala."
+        canonical="https://xenotrix.in/"
+        schema={homeFaqSchema}
       />
       <OverstoryStudioLanding
         brand="Xenotrix"

@@ -4,6 +4,11 @@
 
 Headquartered in Mankara, Palakkad, Kerala, India (co-founded in 2025 by **Sanjay S**, **Abi C R**, and **Hari Govind**), Xenotrix Technologies operates globally, delivering proprietary software products, enterprise microservices, AI integrations, Flutter mobile apps, high-conversion websites, and digital transformation solutions.
 
+- Canonical Site: https://xenotrix.in
+- Full AI Context Manifest: https://xenotrix.in/llms-full.txt
+- XML Sitemap: https://xenotrix.in/sitemap.xml
+- Last Updated: 2026-12-24
+
 ## Co-Founders & Leadership
 
 - **Sanjay S**: Co-Founder & Principal Full-Stack & Cloud Architect (Full-Stack Microservices, Database Engineering & Cloud Infrastructure, Frontend Architecture, and Data Analytics & BI)
@@ -28,20 +33,28 @@ Headquartered in Mankara, Palakkad, Kerala, India (co-founded in 2025 by **Sanja
 - [Custom Software Development](https://xenotrix.in/services/custom-software-development): Bespoke business operating systems, microservices, and database engineering.
 - [CRM & ERP Development](https://xenotrix.in/services/crm-erp-development): All-in-one CRM/ERP software, GST billing, inventory, and WhatsApp CRM pipelines.
 - [AI Solutions & Automation](https://xenotrix.in/services/ai-automation): Autonomous AI agents, enterprise RAG knowledge vaults, WhatsApp AI chatbots, n8n workflow automation.
-- [Digital Marketing & SEO](https://xenotrix.in/services/digital-marketing-seo): Technical SEO, Schema.org engineering, local pack SEO (Kerala, Thrissur, Kochi), and conversion optimization.
+- [Digital Marketing & SEO](https://xenotrix.in/services/digital-marketing-seo): Technical SEO, Schema.org engineering, local pack SEO (Kerala, Palakkad, Thrissur, Kochi), and conversion optimization.
 - [Cloud & Deployment](https://xenotrix.in/services/cloud-deployment): Docker containerization, CI/CD pipelines, Cloudflare edge security, and 99.98% runtime SLA.
 
-## Key Destinations & Showcases
+## Key Destinations & Case Studies
 
+- [About Xenotrix](https://xenotrix.in/about): Company mission, engineering philosophy, and leadership team.
 - [Client Portfolio](https://xenotrix.in/portfolio): Production showcases, client architectures, and commercial deliverables across sectors.
 - [Solutions Directory](https://xenotrix.in/solutions): Targeted software and automation frameworks addressing core operational bottlenecks.
-- [Industries Directory](https://xenotrix.in/industries): Specialized domain solutions across retail, eCommerce, education, healthcare, finance, manufacturing, startups, and enterprise.
-- [Case Studies](https://xenotrix.in/case-studies): In-depth architectural case studies of systems built and deployed by Xenotrix.
+- [Industries Directory](https://xenotrix.in/industries): Specialized domain solutions across retail, eCommerce, education, healthcare, finance, manufacturing, real estate, professional services, startups, SMEs, and enterprise.
+- [Case Studies](https://xenotrix.in/case-studies): Architectural breakdowns including [XenoCRM](https://xenotrix.in/case-studies/xenocrm), [Xenotune](https://xenotrix.in/case-studies/xenotune), and [Enterprise Automation](https://xenotrix.in/case-studies/enterprise-automation).
+- [Contact](https://xenotrix.in/contact): Request a quote, technical scoping roadmap, or product demo.
+
+## Quick Answers (FAQ)
+
+- **What does Xenotrix Technologies do?** Xenotrix builds proprietary software products (XenoCRM, XenoFin, XenoBiz, XenoClass, XenoHR, Xenotune) and custom software, AI integrations, workflow automation, web, and mobile platforms for modern businesses.
+- **Where is Xenotrix Technologies located?** Mankara, Palakkad, Kerala, India (678613), with global remote engineering workflows serving clients across India, UAE, and worldwide.
+- **How do I contact Xenotrix Technologies?** Email `info@xenotrix.in`, message on WhatsApp at `+91 9995544316`, or submit an inquiry at https://xenotrix.in/contact.
 
 ## Local & Global Contact Information
 
 - Official Website: https://xenotrix.in
-- Email: info@xenotrix.in / xenotrixtech@gmail.com
+- Email: info@xenotrix.in
 - Phone / WhatsApp: +91 9995544316
 - Address: Mankara, Palakkad, Kerala, India - 678613
 - Areas Served: Mankara, Palakkad, Thrissur, Ottapalam, Kochi, Kerala, Chennai, Bangalore, India, UAE, and Global Remote Clients.

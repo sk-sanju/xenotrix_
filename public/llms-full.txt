@@ -1,12 +1,16 @@
-# Xenotrix Technologies — Complete Enterprise & Local Architecture Manifest
+# Xenotrix Technologies — Complete Enterprise, AEO & GEO Architecture Manifest
 
 Company: Xenotrix Technologies
 Tagline: Building Products, Platforms & Digital Solutions for Modern Businesses
 Established: 2025
 Headquarters: Mankara, Palakkad, Kerala, India - 678613
 Operating Mode: Mankara HQ + Global Remote Engineering
+Official Website: https://xenotrix.in
+Social Preview Image: https://xenotrix.in/assets/og-image.jpg
+XML Sitemap: https://xenotrix.in/sitemap.xml
+Last Updated: 2026-12-24
 
-Co-Founders & Technical Leadership:
+## Co-Founders & Technical Leadership
 1. Sanjay S — Co-Founder & Principal Full-Stack & Cloud Architect
    Domains: Full-Stack Microservices, Database Engineering & Cloud Infrastructure, Frontend Architecture, and Data Analytics & BI.
 2. Abi C R — Co-Founder & AI / Machine Learning Lead
@@ -14,7 +18,7 @@ Co-Founders & Technical Leadership:
 3. Hari Govind — Co-Founder & Product Operations & Mobile Engineering Lead
    Domains: Product Operations, Enterprise Scoping & Digital Growth, Mobile App Development (Flutter), Technical SEO.
 
-Proprietary Software Ecosystem:
+## Proprietary Software Ecosystem
 - XenoCRM (https://xenotrix.in/products/xenocrm): Multi-tenant SaaS Business OS uniting CRM, billing, and WhatsApp.
 - XenoFin (https://xenotrix.in/products/xenofin): Financial intelligence, ledger reconciliation, GST/tax calculation.
 - XenoBiz (https://xenotrix.in/products/xenobiz): Mobile-first billing, customer ledgers, and WhatsApp commerce for SMBs and retail.
@@ -22,7 +26,7 @@ Proprietary Software Ecosystem:
 - XenoHR (https://xenotrix.in/products/xenohr): Automated payroll rule engine, biometric attendance, employee portal.
 - Xenotune (https://xenotrix.in/products/xenotune): Procedural WebAudio ambient acoustic synthesizer for cognitive focus.
 
-Dedicated Core Engineering Practices:
+## Dedicated Core Engineering Practices
 - Website Development (https://xenotrix.in/services/website-development): Sub-second corporate websites, landing pages, headless CMS.
 - Web Application Development (https://xenotrix.in/services/web-application-development): Multi-tenant SaaS, client portals, real-time dashboards.
 - E-Commerce Development (https://xenotrix.in/services/ecommerce-development): Headless stores, payment gateways, WhatsApp commerce.
@@ -33,15 +37,41 @@ Dedicated Core Engineering Practices:
 - Digital Marketing & SEO (https://xenotrix.in/services/digital-marketing-seo): Technical SEO, Schema graphs, local SEO, conversion optimization.
 - Cloud & Deployment (https://xenotrix.in/services/cloud-deployment): Docker containerization, CI/CD pipelines, Cloudflare WAF, 99.98% runtime SLA.
 
-Portfolios & Directories:
+## Macro Service Pillars
+- Software Engineering (https://xenotrix.in/services/software-engineering)
+- AI & Intelligence (https://xenotrix.in/services/ai-intelligence)
+- Digital Experience (https://xenotrix.in/services/digital-experience)
+- Growth & Transformation (https://xenotrix.in/services/growth-transformation)
+
+## Portfolios, Industries & Case Studies
 - Client Portfolio (https://xenotrix.in/portfolio): Verified client deployments, deliverables, and engineering case summaries.
 - Solutions Directory (https://xenotrix.in/solutions): Targeted software and automation frameworks mapped to business operational bottlenecks.
-- Industries Directory (https://xenotrix.in/industries): Specialized vertical solutions for retail, education, healthcare, finance, startups, and enterprise.
-- Case Studies (https://xenotrix.in/case-studies): In-depth architectural breakdowns of systems engineered and deployed by Xenotrix.
+- Industries Directory (https://xenotrix.in/industries): Specialized vertical solutions for retail, eCommerce, education, real estate, finance, healthcare, manufacturing, professional services, startups, SMEs, and enterprise.
+- Case Studies (https://xenotrix.in/case-studies):
+  - XenoCRM Unified Business OS Architecture (https://xenotrix.in/case-studies/xenocrm)
+  - Xenotune Neural Generative Soundscapes (https://xenotrix.in/case-studies/xenotune)
+  - Multi-Channel Business Automation Engine (https://xenotrix.in/case-studies/enterprise-automation)
 
-Local & Global Business Profile:
+## Direct Answers (AEO / Generative Search Reference)
+Q: What does Xenotrix Technologies do?
+A: Xenotrix Technologies builds both proprietary technology products (XenoCRM, XenoFin, XenoBiz, XenoClass, XenoHR, and Xenotune) and develops custom software, AI integrations, workflow automation, and digital platforms for modern businesses.
+
+Q: Who are the founders of Xenotrix Technologies?
+A: Co-founded in 2025 by Sanjay S (Principal Full-Stack & Cloud Architect), Abi C R (AI & Machine Learning Lead), and Hari Govind (Product Operations & Mobile Engineering Lead).
+
+Q: What technologies does Xenotrix specialize in?
+A: React, Next.js, TypeScript, Tailwind CSS, Python, FastAPI, Django, Node.js, Flutter, Dart, PostgreSQL, MySQL, Redis, ClickHouse, Docker, Cloudflare, PyTorch, LangChain, Qdrant/Pinecone Vector DBs, and WhatsApp Business Cloud API.
+
+Q: Where is Xenotrix Technologies located and which areas are served?
+A: Headquartered in Mankara, Palakkad, Kerala, India (678613). Serves Mankara, Palakkad, Thrissur, Ottapalam, Kochi, Kerala, Chennai, Bangalore, India, UAE, and global remote clients.
+
+Q: How does an engagement with Xenotrix begin?
+A: Submit an inquiry at https://xenotrix.in/contact, email info@xenotrix.in, or message +91 9995544316 on WhatsApp. Senior engineering leads typically respond within 24 hours with an initial technical scoping roadmap.
+
+## Local & Global Business Profile
 - Address: Mankara, Palakkad, Kerala, India - 678613
 - Geo Coordinates: 10.7967° N, 76.5057° E
 - Telephone: +91 9995544316
-- Email: info@xenotrix.in / xenotrixtech@gmail.com
+- Email: info@xenotrix.in
+- Business Hours: Monday–Saturday, 09:00–19:00 IST
 - Region Served: Mankara, Palakkad, Thrissur, Ottapalam, Kochi, Kerala, Chennai, Bangalore, India, UAE, Worldwide.

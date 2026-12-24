@@ -1,6 +1,7 @@
 # ==============================================================================
-# Xenotrix Technologies - Official Search Engine & LLM Crawler Directives
+# Xenotrix Technologies - Official Search Engine & AI Crawler Directives
 # Website: https://xenotrix.in
+# AI Manifests (AEO/GEO): https://xenotrix.in/llms.txt | https://xenotrix.in/llms-full.txt
 # ==============================================================================
 
 # Search Engine Crawlers
@@ -12,22 +13,29 @@ User-agent: Baiduspider
 User-agent: Slurp
 Allow: /
 
-# LLM & AI Search Engine Crawlers
+# LLM, Answer Engine & Generative Search Crawlers (AEO / GEO)
 User-agent: GPTBot
+User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
 User-agent: ClaudeBot
 User-agent: Claude-Web
 User-agent: PerplexityBot
+User-agent: Perplexity-User
 User-agent: Google-Extended
 User-agent: Applebot-Extended
+User-agent: DuckAssistBot
+User-agent: Meta-ExternalAgent
+User-agent: Meta-ExternalFetcher
+User-agent: MistralAI-User
+User-agent: YouBot
 User-agent: CCBot
 User-agent: Amazonbot
+User-agent: Cohere-ai
 Allow: /
 
 # Global Fallback Rules
 User-agent: *
 Allow: /
 
-# Sitemaps and AI Machine-Readable Manifests
+# Official XML Sitemap (validates in Google Search Console & Bing Webmaster Tools)
 Sitemap: https://xenotrix.in/sitemap.xml
-Sitemap: https://xenotrix.in/llms.txt
