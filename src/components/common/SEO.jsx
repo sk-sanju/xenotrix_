@@ -8,7 +8,7 @@ export const SEO = ({
   keywords = "Xenotrix Technologies, Web Development Kerala, Software Development Thrissur, Mobile App Development Kerala, Flutter Apps India, AI Solutions Kerala, WhatsApp Automation, CRM Development, E-commerce Kerala",
   noindex = false,
   ogType = "website",
-  image = "https://xenotrix.in/assets/logo.jpeg",
+  image = "https://xenotrix.in/assets/og-image.jpg",
   breadcrumbs = null,
   schema = null
 }) => {
@@ -55,6 +55,11 @@ export const SEO = ({
     setMetaTag('property', 'og:description', description);
     setMetaTag('property', 'og:url', canonical);
     setMetaTag('property', 'og:image', image);
+    setMetaTag('property', 'og:image:secure_url', image);
+    setMetaTag('property', 'og:image:type', 'image/jpeg');
+    setMetaTag('property', 'og:image:width', '820');
+    setMetaTag('property', 'og:image:height', '360');
+    setMetaTag('property', 'og:image:alt', title);
     setMetaTag('property', 'og:locale', 'en_US');
 
     // 6. Twitter Card Protocol
@@ -64,6 +69,7 @@ export const SEO = ({
     setMetaTag('name', 'twitter:title', title);
     setMetaTag('name', 'twitter:description', description);
     setMetaTag('name', 'twitter:image', image);
+    setMetaTag('name', 'twitter:image:alt', title);
 
     // 7. Base Organization + LocalBusiness + Founder Schemas
     const baseOrganizationSchema = {
@@ -74,7 +80,7 @@ export const SEO = ({
       "alternateName": "Xenotrix",
       "url": "https://xenotrix.in",
       "logo": "https://xenotrix.in/assets/logo.jpeg",
-      "image": "https://xenotrix.in/assets/logo.jpeg",
+      "image": "https://xenotrix.in/assets/og-image.jpg",
       "description": COMPANY_INFO.description,
       "telephone": COMPANY_INFO.phone,
       "email": COMPANY_INFO.email,
