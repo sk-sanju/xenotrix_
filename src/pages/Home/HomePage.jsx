@@ -11,7 +11,7 @@ export const HomePage = () => {
   const xenotrixLogos = [
     { name: 'Nivin Garments', mark: 'watch', type: 'heavy' },
     { name: 'Streevastoo', mark: 'scribe', type: 'serif' },
-    { name: 'Sivaram', mark: 'leaf', type: 'serif' },
+    { name: 'Tasto Cravix', mark: 'leaf', type: 'serif' },
     { name: 'ZEBA', mark: 'venn', type: 'heavy' },
     { name: 'The VINES', mark: 'scribe', type: 'serif' }
   ];
